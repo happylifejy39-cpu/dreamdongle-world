@@ -3,7 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>my 플랜</title>
+<title>용돈벌이 계획표</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#fff1cc">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-title" content="용돈벌이 계획표">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="claude:search" content="베이지색 하루 할 일 체크리스트 앱입니다. 날짜를 넘기며 평일·주말 운동 루틴(버피, 줄넘기, 복싱장 출석)과 직접 추가한 할 일을 체크하고, 완료한 운동마다 용돈(버피·줄넘기 1000원, 복싱장 100원)이 쌓여 오늘·이번 달·전체 합계가 보입니다. 날짜마다 다른 사진을 위쪽 칸에, 배경에도 원하는 이미지를 직접 올릴 수 있고, 버피와 줄넘기 개수는 매달 설정한 만큼 자동으로 늘어납니다. 투두리스트, 데일리 플래너, 운동 습관 기록 앱.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
 <style>
@@ -168,6 +173,7 @@ const shrink=(f,cb)=>{const r=new FileReader();r.onload=()=>{const im=new Image(
 $('decoin').addEventListener('change',e=>{[...e.target.files].slice(0,6).forEach(f=>shrink(f,u=>{S.deco=(S.deco||[]).concat(u).slice(-6);save();deco()}));e.target.value=''});
 $('decoDel').onclick=()=>{S.deco=[];save();deco()};
 render();pic();deco();
+try{if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')}catch(e){}
 }
 </script>
 </body>

@@ -335,6 +335,16 @@ details.more>summary::after{color:#1f8a5b}
 .hero .trust{background:#dff5e8;color:#176b45;border:1px solid #a9dfc0}
 :root[data-theme="dark"] .hero .trust{background:#dff5e8;color:#176b45;border-color:#a9dfc0}
 .shop-lead{white-space:nowrap;font-size:clamp(.72rem,3.15vw,1rem);letter-spacing:-.025em;padding-bottom:14px;margin-bottom:20px;border-bottom:1px solid #d9eadf}
+/* shopping PICK: 전체와 개별 카테고리 구분 */
+#tabs{align-items:center}
+#tabs .tab[data-cat="전체"]{position:relative;margin-right:16px;padding-left:22px;padding-right:22px;background:#fff3b8;color:#176b45;border-color:#f5c518;font-weight:800}
+#tabs .tab[data-cat="전체"]::after{content:'';position:absolute;right:-17px;top:50%;width:1px;height:28px;background:#cfe0d4;transform:translateY(-50%)}
+#tabs .tab[data-cat="전체"] .n{background:#f5c518;color:#1f3d2a}
+#tabs .tab[data-cat="전체"][aria-selected="true"]{background:#176b45;color:#fff;border-color:#f5c518;box-shadow:0 4px 14px rgba(23,107,69,.24)}
+#tabs .tab:not([data-cat="전체"]){background:#f7fcf8;color:#315c43;border-color:#cfe8d4}
+#tabs .tab:not([data-cat="전체"])[aria-selected="true"]{background:#dff5e8;color:#176b45;border-color:#7fc79b;box-shadow:0 4px 14px rgba(23,107,69,.14)}
+:root[data-theme="dark"] #tabs .tab:not([data-cat="전체"]){background:var(--surface);color:var(--text);border-color:var(--line)}
+:root[data-theme="dark"] #tabs .tab:not([data-cat="전체"])[aria-selected="true"]{background:#dff5e8;color:#176b45;border-color:#7fc79b}
 .hero .herobtns .btn:first-child{background:#ffd93d;border-color:#ffd93d;color:#1f3d2a}
 .hero .herobtns .btn:first-child:hover,.hero .herobtns .btn:first-child:focus-visible{background:#f5c518;border-color:#f5c518}
 </style>
@@ -453,7 +463,7 @@ details.more>summary::after{color:#1f8a5b}
 const AFFILIATE_NOTICE = '이 페이지에는 제휴 링크가 포함될 수 있으며, 링크를 통한 구매 시 운영자에게 일정액의 수수료가 지급될 수 있습니다.';
 
 /* 카테고리 탭 (products 의 category 값과 똑같이 써야 해요) */
-const CATEGORIES = ['전체', '쇼핑 정보', '핫딜', '교육', '숙박·여행', '체험'];
+const CATEGORIES = ['전체', '쇼핑 정보', '교육', '숙박·여행'];
 
 /* ---- 추천 제품 ----
    제품을 추가하려면 { ... }, 블록을 하나 복사해서 아래에 붙이고 값만 바꾸세요.
@@ -554,9 +564,9 @@ document.addEventListener('error', (e) => {
 
 /* 추천템 + 카테고리 탭 */
 let current = '전체';
-const CAT_COLOR = { '쇼핑 정보': '#f4c06a', '핫딜': '#f28b8b', '교육': '#5cc7b8', '숙박·여행': '#f4a77a', '체험': '#b4a6ee' };
+const CAT_COLOR = { '쇼핑 정보': '#f4c06a', '교육': '#5cc7b8', '숙박·여행': '#f4a77a' };
 const colorStyle = (c) => CAT_COLOR[c] ? ` style="--c:${CAT_COLOR[c]};--tc:#1f3d2a"` : '';
-const TAB_ICON = { '전체': '🌟', '쇼핑 정보': '🛍️', '핫딜': '🔥', '교육': '📚', '숙박·여행': '✈️', '체험': '🎟️' };
+const TAB_ICON = { '전체': '🌟', '쇼핑 정보': '🛍️', '교육': '📚', '숙박·여행': '✈️' };
 function renderTabs() {
   /* '전체'는 맨 앞, 나머지는 제품이 많은 분류부터 (같으면 원래 순서) */
   const n = (c) => products.filter((p) => p.category === c).length;

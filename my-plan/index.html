@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-title" content="용돈벌이 계획표">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="claude:search" content="베이지색 하루 할 일 체크리스트 앱입니다. 날짜를 넘기며 평일·주말 운동 루틴(버피 또는 플랭크, 줄넘기, 복싱장 출석)과 직접 추가한 할 일을 체크하고, 완료한 운동마다 용돈(버피·플랭크·줄넘기 1000원, 복싱장 100원)이 쌓여 오늘·이번 달·전체 합계가 보입니다. 날짜마다 다른 사진을 위쪽 칸에, 배경에도 원하는 이미지를 직접 올릴 수 있고, 버피와 줄넘기 개수는 매달 설정한 만큼 자동으로 늘어납니다. 투두리스트, 데일리 플래너, 운동 습관 기록 앱.">
+<meta name="claude:search" content="베이지색 하루 할 일 체크리스트 앱입니다. 날짜를 넘기며 평일·주말 운동 루틴(버피 또는 플랭크, 줄넘기, 복싱장 출석)과 직접 추가한 운동·할 일(원하는 금액 설정 가능)을 체크하고, 완료한 운동마다 용돈(버피·플랭크·줄넘기 1000원, 복싱장 100원)이 쌓여 오늘·이번 달·전체 합계가 보입니다. 날짜마다 다른 사진을 위쪽 칸에, 배경에도 원하는 이미지를 직접 올릴 수 있고, 버피와 줄넘기 개수는 매달 설정한 만큼 자동으로 늘어납니다. 투두리스트, 데일리 플래너, 운동 습관 기록 앱.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff1cc,#2a2219);--card:light-dark(#fffaeb,#3a2f24);--ink:light-dark(#6e4828,#f1e2c8);--line:light-dark(#d6c2a2,#5c4a37);--acc:light-dark(#f2c46e,#e0a94a);--soft:light-dark(#b9a07c,#a48d6c)}
@@ -68,7 +68,10 @@ h1{font-size:44px;line-height:1.05;margin:4px 0 8px;font-weight:400}
 .txt{flex:1 1 120px;font-size:21px;text-align:start;min-height:44px;display:flex;align-items:center;flex-wrap:wrap}
 .del{width:44px;height:44px;color:var(--soft);font-size:20px}
 .add{display:flex;gap:8px;margin-top:12px}
-.add input{flex:1;height:48px;border-radius:14px;border:2px solid var(--line);background:var(--bg);padding:0 14px;font-size:17px}
+.add{flex-wrap:wrap;align-items:center}
+.add #neww{flex:0 0 96px;text-align:end}
+.unit{flex:none}
+.add input{flex:1 1 140px;height:48px;border-radius:14px;border:2px solid var(--line);background:var(--bg);padding:0 14px;font-size:17px}
 .add button{height:48px;padding:0 18px;border-radius:14px;background:var(--acc);color:#6e4828;font-size:18px}
 #done{text-align:center;margin-top:12px;font-size:18px}
 .won{flex:none;background:var(--bg);border:2px solid var(--acc);border-radius:14px;padding:2px 10px;font-size:15px}
@@ -83,7 +86,7 @@ h1{font-size:44px;line-height:1.05;margin:4px 0 8px;font-weight:400}
 <section class="list">
 <div class="tag" id="tag">평일</div>
 <div id="items"></div>
-<form class="add" id="addf"><input id="newt" placeholder="할 일 추가" maxlength="40"><button>추가</button></form>
+<form class="add" id="addf"><input id="newt" placeholder="운동·할 일 추가" maxlength="40"><input id="neww" type="number" inputmode="numeric" min="0" step="100" placeholder="금액" aria-label="금액(원)"><span class="unit">원</span><button>추가</button></form>
 <div id="done"></div>
 </section>
 <div class="money"><div><small>오늘 번 돈</small><b id="mToday"></b></div><div><small id="mMonL">이번 달 합계</small><b id="mMon"></b></div><div><small>전체 합계</small><b id="mTot"></b></div></div>
@@ -109,7 +112,7 @@ summary{cursor:pointer;font-size:18px;min-height:32px}
 <div class="row"><span>올린 배경 사진 <span id="decoN">0</span>장</span><button id="decoDel" style="height:44px;color:var(--soft)">모두 지우기</button></div>
 <p class="note">늘릴 개수를 적으면 다음 달부터 자동으로 개수가 바뀌어요.</p>
 </details>
-<p class="note" style="text-align:center">버전 1.4</p>
+<p class="note" style="text-align:center">버전 1.5</p>
 </main>
 
 <script>
@@ -135,11 +138,11 @@ function render(){
   const w=cur.getDay(),D=day();
   $('date').textContent=(cur.getMonth()+1)+'월 '+cur.getDate()+'일 ('+wd[w]+')';
   $('tag').textContent=(w===0||w===6)?'주말':'평일';
-  const all=routine(cur).concat(D.extra.map(e=>({id:e.id,t:e.t,x:1})));
+  const all=routine(cur).concat(D.extra.map(e=>({id:e.id,t:e.t,w:e.w||0,x:1})));
   $('items').innerHTML=all.map(i=>`<div class="item${D.done[i.id]?' on':''}"><span class="txt">${esc(i.t)}${i.sub?`<small class="sub">${esc(i.sub)}</small>`:''}</span>${i.w?`<span class="won">${i.w.toLocaleString()}원</span>`:''}<button class="go" data-id="${esc(i.id)}" aria-pressed="${D.done[i.id]?'true':'false'}">${D.done[i.id]?'완료 ✓':'완료하기'}</button>${i.x?`<button class="del" data-del="${esc(i.id)}" aria-label="삭제">×</button>`:''}</div>`).join('');
   const n=all.filter(i=>D.done[i.id]).length;
   $('done').textContent=n===all.length&&n?'오늘 할 일을 모두 끝냈어요!':n+' / '+all.length+' 완료';
-  const earn=d=>{const D=S.days[key(d)];if(!D)return 0;return routine(d).reduce((a,i)=>a+(D.done[i.id]?i.w:0),0)};
+  const earn=d=>{const D=S.days[key(d)];if(!D)return 0;return routine(d).concat(D.extra||[]).reduce((a,i)=>a+(D.done[i.id]?(i.w||0):0),0)};
   let mon=0,tot=0;for(const k in S.days){const [y,m,dd]=k.split('-').map(Number),d=new Date(y,m-1,dd),v=earn(d);tot+=v;if(y===cur.getFullYear()&&m===cur.getMonth()+1)mon+=v}
   $('mToday').textContent=earn(cur).toLocaleString()+'원';$('mMon').textContent=mon.toLocaleString()+'원';$('mMonL').textContent=(cur.getMonth()+1)+'월 합계';$('mTot').textContent=tot.toLocaleString()+'원';
   const t=new Date();t.setHours(0,0,0,0);$('today').style.visibility=+t===+cur?'hidden':'visible';
@@ -158,7 +161,7 @@ $('items').addEventListener('click',e=>{
   else if(b.dataset.id){D.done[b.dataset.id]=!D.done[b.dataset.id]}
   save();render();
 });
-$('addf').addEventListener('submit',e=>{e.preventDefault();const v=$('newt').value.trim();if(!v)return;day().extra.push({id:'e'+Date.now(),t:v});$('newt').value='';save();render()});
+$('addf').addEventListener('submit',e=>{e.preventDefault();const v=$('newt').value.trim();if(!v)return;const w=Math.max(0,parseInt($('neww').value,10)||0);day().extra.push({id:'e'+Date.now(),t:v,w});$('newt').value='';$('neww').value='';save();render()});
 const shift=n=>{cur.setDate(cur.getDate()+n);render();pic()};
 $('prev').onclick=()=>shift(-1);$('next').onclick=()=>shift(1);
 $('today').onclick=()=>{cur=new Date();cur.setHours(0,0,0,0);render();pic()};

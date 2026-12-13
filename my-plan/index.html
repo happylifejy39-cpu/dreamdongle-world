@@ -62,9 +62,10 @@ h1{font-size:44px;line-height:1.05;margin:4px 0 8px;font-weight:400}
 .chk{width:34px;height:34px;flex:none;border-radius:10px;border:4px solid var(--acc);display:grid;place-items:center;font-size:20px;color:#6e4828}
 .item.on .chk{background:var(--acc)}
 .item.on .txt{text-decoration:line-through;color:var(--soft)}
+.txt small.sub{display:block;font-size:15px;color:var(--soft);width:100%}
 .go{flex:none;height:44px;padding:0 14px;border-radius:22px;border:3px solid var(--acc);background:var(--card);font-size:17px}
 .item.on .go{background:var(--acc);color:#6e4828}
-.txt{flex:1 1 120px;font-size:21px;text-align:start;min-height:44px;display:flex;align-items:center}
+.txt{flex:1 1 120px;font-size:21px;text-align:start;min-height:44px;display:flex;align-items:center;flex-wrap:wrap}
 .del{width:44px;height:44px;color:var(--soft);font-size:20px}
 .add{display:flex;gap:8px;margin-top:12px}
 .add input{flex:1;height:48px;border-radius:14px;border:2px solid var(--line);background:var(--bg);padding:0 14px;font-size:17px}
@@ -97,7 +98,7 @@ summary{cursor:pointer;font-size:18px;min-height:32px}
 </style>
 <details>
 <summary>운동 개수 설정</summary>
-<div class="row">기준 버피 (2026년 12월)<input type="number" id="sb" min="0"></div>
+<div class="row">버피 or 플랭크 칸 — 기준 버피 개수 (2026년 12월)<input type="number" id="sb" min="0"></div>
 <div class="row">기준 줄넘기 (2026년 12월)<input type="number" id="sj" min="0"></div>
 <div class="row">기준 플랭크 초 (2026년 12월)<input type="number" id="sp" min="0"></div>
 <div class="row">버피 한 달마다 늘릴 개수<input type="number" id="ib" min="0"></div>
@@ -124,7 +125,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 function months(d){return Math.max(0,(d.getFullYear()-2026)*12+d.getMonth()-11)}
 function routine(d){
   const m=months(d),b=S.base.b+S.inc.b*m,j=S.base.j+S.inc.j*m,pl=(S.base.p??30)+(S.inc.p??0)*m;
-  const r=[{id:'r-b',t:'버피 '+b+'개 or 플랭크 '+pl+'초',w:1000},{id:'r-j',t:'줄넘기 '+j+'개',w:1000}];
+  const r=[{id:'r-b',t:'버피 or 플랭크',sub:'버피 '+b+'개 · 플랭크 '+pl+'초',w:1000},{id:'r-j',t:'줄넘기 '+j+'개',w:1000}];
   const w=d.getDay();if(w>0&&w<6)r.push({id:'r-x',t:'복싱장 출석',w:100});
   return r;
 }
@@ -134,7 +135,7 @@ function render(){
   $('date').textContent=(cur.getMonth()+1)+'월 '+cur.getDate()+'일 ('+wd[w]+')';
   $('tag').textContent=(w===0||w===6)?'주말':'평일';
   const all=routine(cur).concat(D.extra.map(e=>({id:e.id,t:e.t,x:1})));
-  $('items').innerHTML=all.map(i=>`<div class="item${D.done[i.id]?' on':''}"><span class="txt">${esc(i.t)}</span>${i.w?`<span class="won">${i.w.toLocaleString()}원</span>`:''}<button class="go" data-id="${esc(i.id)}" aria-pressed="${D.done[i.id]?'true':'false'}">${D.done[i.id]?'완료 ✓':'완료하기'}</button>${i.x?`<button class="del" data-del="${esc(i.id)}" aria-label="삭제">×</button>`:''}</div>`).join('');
+  $('items').innerHTML=all.map(i=>`<div class="item${D.done[i.id]?' on':''}"><span class="txt">${esc(i.t)}${i.sub?`<small class="sub">${esc(i.sub)}</small>`:''}</span>${i.w?`<span class="won">${i.w.toLocaleString()}원</span>`:''}<button class="go" data-id="${esc(i.id)}" aria-pressed="${D.done[i.id]?'true':'false'}">${D.done[i.id]?'완료 ✓':'완료하기'}</button>${i.x?`<button class="del" data-del="${esc(i.id)}" aria-label="삭제">×</button>`:''}</div>`).join('');
   const n=all.filter(i=>D.done[i.id]).length;
   $('done').textContent=n===all.length&&n?'오늘 할 일을 모두 끝냈어요!':n+' / '+all.length+' 완료';
   const earn=d=>{const D=S.days[key(d)];if(!D)return 0;return routine(d).reduce((a,i)=>a+(D.done[i.id]?i.w:0),0)};

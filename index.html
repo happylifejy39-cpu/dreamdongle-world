@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>꿈동글 월드 | dreamdongle world</title>
+<title>학원 없이, 집에서 공부해요 | 꿈동글</title>
 <style>
 :root{--bg:#f8fbff;--surface:#ffffff;--text:#1c2f42;--muted:#6a7f96;--line:#e3effa;--accent:#a6d3f7;--accent-text:#16344f;--brown:#4a87bf;--ink:#3f7db8;--on:#16344f;color-scheme:light;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -239,6 +239,40 @@ footer strong{color:var(--brown);font-size:1.05rem}
 .sharecard p,.tip .tsub,.edu-sublead{line-height:1.7}
 .sharecard h3,.tip h3{line-height:1.45}
 @media(max-width:640px){.hero{padding:48px 0 40px}.hero h1{margin-bottom:14px}.hero .slogan{margin-bottom:12px}.hero .identity-sub{margin-bottom:26px;line-height:1.8}.herobtns{margin-bottom:20px}}
+
+/* instagram-aligned redesign (lee approved 2026-12-13) */
+:root{--bg:#fffaf5;--surface:#ffffff;--text:#21323a;--muted:#687982;--line:#e8e1d8;--accent:#9fdcd2;--accent-text:#07332f;--brown:#0f766e;--ink:#0f766e;--on:#07332f;--coral:#f2765c}
+:root[data-theme="dark"]{--bg:#10201e;--surface:#18302d;--text:#eef7f4;--muted:#aec6c0;--line:#2b4a45;--accent:#5fc4b5;--accent-text:#06231f;--brown:#8fe0d2;--ink:#8fe0d2;--on:#06231f;--coral:#ff9a85}
+.logo{color:var(--brown)}
+nav a{display:inline-flex;align-items:center;min-height:44px;line-height:1.3}
+.hero{padding:64px 0 48px}
+.hero .eyebrow{letter-spacing:.08em;font-size:.95rem;color:var(--coral);margin-bottom:14px}
+.hero h1{font-size:clamp(2.3rem,8vw,3.8rem);color:var(--text);margin-bottom:16px}
+.hero .identity{color:var(--brown);font-size:1.05rem;margin-bottom:12px}
+.hero .identity-sub{font-size:1.05rem;line-height:1.8;max-width:560px;margin-bottom:32px}
+.herobtns{margin-bottom:0}
+.btn{background:var(--brown);color:#fff;min-height:52px;padding:12px 24px}
+:root[data-theme="dark"] .btn{color:#06231f}
+.btn.secondary{background:var(--surface);color:var(--brown);border:2px solid var(--brown)}
+.btn:hover,.btn:focus-visible{transform:translateY(-1px)}
+.trust{display:inline-flex;align-items:center;justify-content:center;min-height:32px;line-height:1.3;margin-top:22px;padding:5px 14px;border-radius:999px;background:#ffe7df;color:#9a3b26;font-size:.85rem;font-weight:800}
+:root[data-theme="dark"] .trust{background:#4a2d26;color:#ffb59f}
+h2{color:var(--text)}h2::after{background:var(--coral)}
+section{padding:44px 0}
+.sharecard{border:1px solid var(--line);box-shadow:0 4px 18px rgba(33,50,58,.05)}
+.sharecard h3{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sharecard p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sharecard .badge{background:#d9f2ec;color:#075e55}
+.sharecard .badge.coral{background:#ffe7df;color:#9a3b26}
+.sharecard .btn{align-self:flex-start}
+.storycard p{-webkit-line-clamp:2}
+.edu-subhead{color:var(--text)}
+details.more{margin:8px 0 40px;border-top:1px solid var(--line);padding-top:24px}
+details.more>summary{display:flex;align-items:center;justify-content:center;min-height:52px;line-height:1.3;cursor:pointer;font-weight:800;color:var(--brown);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:12px 20px;list-style:none}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::after{content:'＋';margin-left:8px;color:var(--coral)}
+details.more[open]>summary::after{content:'－'}
+@media(max-width:640px){.hero{padding:48px 0 40px}.herobtns .btn{flex:1 1 150px}section{padding:36px 0}}
 </style>
 </head>
 <body>
@@ -246,9 +280,7 @@ footer strong{color:var(--brown);font-size:1.05rem}
 <header>
   <div class="wrap bar">
     <a class="logo" href="#home">꿈동글 월드</a>
-    <nav id="nav" aria-label="주 메뉴">
-      <a href="#home">홈</a><a href="#share">지금 나눔 중</a><a href="#edu">교육 정보</a><a href="#groupbuy">공동구매</a><a href="#picks">꿈동글 Pick</a><a href="#tips">꿀정보</a><a href="#channels">채널 모음</a><a href="#play">놀이터</a>
-    </nav>
+    <nav id="nav" aria-label="주 메뉴"><a href="#share">나눔</a><a href="#edu">교육</a><a href="#groupbuy">추천템</a><a href="#channels">채널</a></nav>
     <button class="icon-btn" id="themeBtn" aria-label="다크모드 전환" type="button">🌙</button>
     <button class="icon-btn" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false" type="button">☰</button>
   </div>
@@ -257,36 +289,25 @@ footer strong{color:var(--brown);font-size:1.05rem}
 <main>
 <div class="wrap">
   <div class="hero" id="home">
-    <div class="eyebrow">dreamdongle world</div>
-    <h1>꿈동글 월드</h1>
+    <div class="eyebrow">꿈동글 월드</div>
+    <h1>학원 없이,<br>집에서 공부해요</h1>
     <p class="identity">@꿈동글 · 초5 중1 엄마</p>
-    <p class="slogan">학원 없이 집에서 공부하는 아이들</p>
-    <p class="identity-sub">자기주도학습 정보와 직접 써본 추천템을 모았어요.</p>
+    <p class="identity-sub">자기주도학습 자료와 공부 간식,<br>우리 집에서 실제로 쓰는 것만 모아뒀어요.</p>
     <div class="herobtns">
-      <a class="btn" href="winter-planner.pdf" download>📄 무료 플래너 받기</a>
-      <a class="btn" href="#edu">🏛️ 교육 정보 보기</a>
-      <a class="btn" href="#groupbuy">🛒 공동구매·추천템</a>
+      <a class="btn" href="#share">무료 자료 받기</a>
+      <a class="btn secondary" href="#edu">교육 정보 보기</a>
     </div>
-    <div class="quick" role="navigation" aria-label="바로가기">
-      <span class="qlabel">바로가기 👉</span>
-      <a href="#share">🎁 지금 나눔 중</a>
-      <a href="#edu">🏛️ 교육정보</a>
-      <a href="#groupbuy">🛒 공동구매</a>
-      <a href="#picks">✨ 꿈동글 Pick</a>
-      <a href="#tips">🍯 꿀정보</a>
-      <a href="#channels">🔗 채널 모음</a>
-      <a href="#play">🎮 놀이터</a>
-    </div>
+    <span class="trust">네이버 교육·어학 인플루언서</span>
   </div>
 
   <section id="share" aria-labelledby="shareT">
-    <h2 id="shareT"><span class="ti" aria-hidden="true">🎁</span>지금 나눔 중</h2>
-    <p class="lead">무료 자료와 최근 교육 콘텐츠를 먼저 모아뒀어요.</p>
+    <h2 id="shareT">지금 나눔 중</h2>
+    <p class="lead">인스타에서 나눈 무료 자료를 여기서 바로 받아 가세요.</p>
     <div class="sharegrid">
       <article class="sharecard">
-        <span class="badge">무료 나눔</span>
+        <span class="badge coral">댓글 “플래너” · 무료 나눔</span>
         <h3>겨울방학 성적 올리는 플래너</h3>
-        <p>학원 없이 집에서 공부하는 아이들을 위한 2주 플래너예요. 인쇄해서 책상에 붙여두거나 태블릿에서도 열 수 있어요.</p>
+        <p>겨울방학 4주 계획부터 하루 루틴·피드백까지. 인쇄하거나 태블릿에서 바로 써요.</p>
         <a class="btn" href="winter-planner.pdf" download>무료 다운로드</a>
       </article>
       <article class="sharecard">
@@ -296,7 +317,7 @@ footer strong{color:var(--brown);font-size:1.05rem}
         <a class="btn" href="https://www.instagram.com/p/Dg3lgLpCcmI/" target="_blank" rel="noopener">인스타에서 보기</a>
       </article>
       <article class="sharecard">
-        <span class="badge">무료 나눔</span>
+        <span class="badge coral">댓글 “기출” · 무료 나눔</span>
         <h3>학원 없이 집공부, 기출은 어디서?</h3>
         <p>학교 기출부터 과목별 사이트까지 정리했어요. 인스타 댓글에 “기출” 남기셔도 되고, 여기서 바로 받아 가셔도 돼요.</p>
         <div class="cardlinks">
@@ -307,73 +328,69 @@ footer strong{color:var(--brown);font-size:1.05rem}
     </div>
   </section>
 
-  <section id="edu" aria-labelledby="eduT">
-    <h2 id="eduT"><span class="ti" aria-hidden="true">🏛️</span>교육 정보</h2>
-    <p class="lead">학원 없이 집에서 공부하는 아이들을 위해<br class="mbr"> 자기주도학습 자료와 학습·영어 사이트,<br class="mbr"> 박물관·과학관을 모아 두었어요.</p>
-    <div class="edu-feature sharegrid">
-      <article class="sharecard">
-        <span class="badge">AI 공부</span>
-        <h3>학원 없이 집공부, 모르면 이솦</h3>
-        <p>초5는 힌트만, 중1은 틀린 이유 찾기. EBS AI이솦을 우리 집에서 쓰는 법을 정리했어요.</p>
-        <div class="cardlinks">
-          <a class="btn" href="https://www.instagram.com/p/Dg3lgLpCcmI/" target="_blank" rel="noopener">인스타에서 보기</a>
-          <a class="btn" href="https://www.ebsai.co.kr/" target="_blank" rel="noopener noreferrer">AI이솦 가기</a>
-        </div>
+  <section id="story" aria-labelledby="storyT">
+    <h2 id="storyT">우리 집 집공부</h2>
+    <p class="lead">초5·중1, 학원 없이 집에서 공부하는 실제 루틴과 이야기예요.</p>
+    <div class="sharegrid">
+      <article class="sharecard storycard">
+        <span class="badge">집공부 루틴</span>
+        <h3>목표 정하고, 매일 체크해요</h3>
+        <p>분량과 시간을 구체적으로 적고, 취약한 부분을 피드백으로 남기는 방식이에요.</p>
+        <a class="btn secondary" href="#share">무료 플래너 보기</a>
       </article>
-      <article class="sharecard">
-        <span class="badge">기출 정리</span>
-        <h3>학원 없이 집공부, 기출은 어디서?</h3>
-        <p>학교 기출부터 과목별 사이트까지 정리했어요. 댓글에 “기출” 남기셔도 되고, 여기서 바로 받아 가셔도 돼요.</p>
-        <div class="cardlinks">
-          <a class="btn" href="exam-sites.pdf" download>정리본 PDF 받기</a>
-          <a class="btn" href="https://www.zocbo.com/" target="_blank" rel="noopener noreferrer">족보닷컴</a>
-        </div>
+      <article class="sharecard storycard">
+        <span class="badge">공부 간식</span>
+        <h3>공부할 때 먹는 것도 챙겨요</h3>
+        <p>우리 집에서 실제로 고른 간식과 추천템만 아래에 모아뒀어요.</p>
+        <a class="btn secondary" href="#groupbuy">추천템 보기</a>
       </article>
-      <article class="sharecard">
-        <span class="badge">무료 플래너</span>
-        <h3>겨울방학 성적 올리는 플래너</h3>
-        <p>학원 없이 집에서 공부하는 아이들을 위한 겨울방학 플래너예요. 인쇄해서 쓰거나 태블릿에서도 열 수 있어요.</p>
-        <div class="cardlinks">
-          <a class="btn" href="winter-planner.pdf" download>무료 다운로드</a>
-        </div>
+      <article class="sharecard storycard">
+        <span class="badge coral">인스타 이야기</span>
+        <h3>아이 실제 장면, 엄마 솔직 반응</h3>
+        <p>포켓몬 카드 수집부터 집공부 일상까지, 인스타에서 먼저 만나요.</p>
+        <a class="btn secondary" href="https://www.instagram.com/happylifejy" target="_blank" rel="noopener">인스타에서 보기</a>
       </article>
     </div>
-    <h3 class="edu-subhead">자기주도학습·영어·학습 사이트와 박물관·과학관</h3>
+  </section>
+
+  <section id="edu" aria-labelledby="eduT">
+    <h2 id="eduT">교육 정보</h2>
+    <p class="lead">자주 쓰는 학습·영어 사이트와 박물관·과학관을 모아뒀어요.</p>
+    <h3 class="edu-subhead">학습 사이트 목록</h3>
     <p class="edu-sublead">자주 쓰는 학습 사이트를 먼저, 아이와 함께 가기 좋은 박물관·과학관은 뒤에 모아 두었어요.</p>
     <div class="tabs" role="tablist" aria-label="교육 정보 분류" id="eduTabs"></div>
     <div class="pgrid" id="eduGrid"></div>
   </section>
 
   <section id="groupbuy" aria-labelledby="gbT">
-    <h2 id="gbT"><span class="ti" aria-hidden="true">🛒</span>공동구매</h2>
-    <p class="lead">지금 진행 중인 특별가 공동구매를<br class="mbr"> 모아 두었어요.</p>
+    <h2 id="gbT">공동구매·추천템</h2>
+    <p class="lead">지금 진행 중인 공동구매와 직접 써 보고 고른 추천템이에요.</p>
     <div class="grid" id="gbGrid"></div>
-  </section>
-
-  <section id="picks" aria-labelledby="picksT">
-    <h2 id="picksT"><span class="ti" aria-hidden="true">✨</span>꿈동글 Pick</h2>
-    <p class="lead">직접 써 보고 고른 추천템이에요.<br class="mbr"> 원하는 제품을 누르면<br class="mbr"> 바로 쇼핑 페이지로 이동해요.</p>
+    <div id="picks">
+    <h3 class="edu-subhead" id="picksT">꿈동글 Pick</h3>
+    <p class="edu-sublead">원하는 제품을 누르면 쇼핑 페이지로 이동해요.</p>
     <div class="tabs" role="tablist" aria-label="카테고리" id="tabs"></div>
     <div class="pgrid" id="grid"></div>
+    </div>
   </section>
 
+  <section id="channels" aria-labelledby="chT">
+    <h2 id="chT">채널</h2>
+    <p class="lead">꿈동글을 만날 수 있는 모든 채널이에요.</p>
+    <div class="plist" id="chList"></div>
+  </section>
+
+  <details class="more">
+    <summary>꿀정보·놀이터 더보기</summary>
   <section id="tips" aria-labelledby="tipsT">
-    <h2 id="tipsT"><span class="ti" aria-hidden="true">🍯</span>꿀정보</h2>
+    <h2 id="tipsT">꿀정보</h2>
     <p class="lead">알아두면 돈이 되는 할인·혜택 정보를<br class="mbr"> 모아 두었어요.</p>
     <div class="tipnav"><span class="hint">옆으로 넘겨 보세요 👉</span><button type="button" id="tipPrev" aria-label="이전 카드">‹</button><button type="button" id="tipNext" aria-label="다음 카드">›</button></div>
     <div class="tabs" role="tablist" aria-label="꿀정보 분류" id="tipTabs"></div>
     <div class="tipgrid" id="tipGrid"></div>
   </section>
-
-
-  <section id="channels" aria-labelledby="chT">
-    <h2 id="chT"><span class="ti" aria-hidden="true">🔗</span>채널 모음</h2>
-    <p class="lead">꿈동글을 만날 수 있는 모든 채널이에요.</p>
-    <div class="plist" id="chList"></div>
-  </section>
-
   <section id="play" aria-labelledby="playT">
-    <h2 id="playT"><span class="ti" aria-hidden="true">🎮</span>꿈동글 놀이터</h2>
+    <h2 id="playT">꿈동글 놀이터</h2>
     <p class="lead">잠깐 쉬어 가요! 게임 한 판 어때요? 🎮</p>
     <div class="fortune" id="gFortune" style="margin:0 auto 36px">
       <h3>🔮 오늘의 운세 뽑기</h3>
@@ -423,7 +440,7 @@ footer strong{color:var(--brown);font-size:1.05rem}
     </div>
     </div>
   </section>
-
+  </details>
 </div>
 </main>
 

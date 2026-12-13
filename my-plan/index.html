@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-title" content="용돈벌이 계획표">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="claude:search" content="베이지색 하루 할 일 체크리스트 앱입니다. 날짜를 넘기며 평일·주말 운동 루틴(버피, 줄넘기, 복싱장 출석)과 직접 추가한 할 일을 체크하고, 완료한 운동마다 용돈(버피·줄넘기 1000원, 복싱장 100원)이 쌓여 오늘·이번 달·전체 합계가 보입니다. 날짜마다 다른 사진을 위쪽 칸에, 배경에도 원하는 이미지를 직접 올릴 수 있고, 버피와 줄넘기 개수는 매달 설정한 만큼 자동으로 늘어납니다. 투두리스트, 데일리 플래너, 운동 습관 기록 앱.">
+<meta name="claude:search" content="베이지색 하루 할 일 체크리스트 앱입니다. 날짜를 넘기며 평일·주말 운동 루틴(버피 또는 플랭크, 줄넘기, 복싱장 출석)과 직접 추가한 할 일을 체크하고, 완료한 운동마다 용돈(버피·플랭크·줄넘기 1000원, 복싱장 100원)이 쌓여 오늘·이번 달·전체 합계가 보입니다. 날짜마다 다른 사진을 위쪽 칸에, 배경에도 원하는 이미지를 직접 올릴 수 있고, 버피와 줄넘기 개수는 매달 설정한 만큼 자동으로 늘어납니다. 투두리스트, 데일리 플래너, 운동 습관 기록 앱.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff1cc,#2a2219);--card:light-dark(#fffaeb,#3a2f24);--ink:light-dark(#6e4828,#f1e2c8);--line:light-dark(#d6c2a2,#5c4a37);--acc:light-dark(#f2c46e,#e0a94a);--soft:light-dark(#b9a07c,#a48d6c)}
@@ -86,7 +86,7 @@ h1{font-size:44px;line-height:1.05;margin:4px 0 8px;font-weight:400}
 <div id="done"></div>
 </section>
 <div class="money"><div><small>오늘 번 돈</small><b id="mToday"></b></div><div><small id="mMonL">이번 달 합계</small><b id="mMon"></b></div><div><small>전체 합계</small><b id="mTot"></b></div></div>
-<p class="note" style="text-align:center">버피 1000원, 줄넘기 1000원은 매일, 복싱장 출석 100원은 평일만 받을 수 있어요. 같은 일은 하루에 한 번만 체크돼요.</p>
+<p class="note" style="text-align:center">버피 또는 플랭크 1000원, 줄넘기 1000원은 매일, 복싱장 출석 100원은 평일만 받을 수 있어요. 같은 일은 하루에 한 번만 체크돼요.</p>
 
 <style>
 details{margin-top:18px;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:12px 16px}
@@ -99,8 +99,10 @@ summary{cursor:pointer;font-size:18px;min-height:32px}
 <summary>운동 개수 설정</summary>
 <div class="row">기준 버피 (2026년 12월)<input type="number" id="sb" min="0"></div>
 <div class="row">기준 줄넘기 (2026년 12월)<input type="number" id="sj" min="0"></div>
+<div class="row">기준 플랭크 초 (2026년 12월)<input type="number" id="sp" min="0"></div>
 <div class="row">버피 한 달마다 늘릴 개수<input type="number" id="ib" min="0"></div>
 <div class="row">줄넘기 한 달마다 늘릴 개수<input type="number" id="ij" min="0"></div>
+<div class="row">플랭크 한 달마다 늘릴 초<input type="number" id="ip" min="0"></div>
 <div class="row">배경 꾸미기 사진 (여러 장 가능)<label for="decoin" style="height:44px;padding:0 14px;border-radius:12px;background:var(--acc);color:#6e4828;display:flex;align-items:center;cursor:pointer">올리기</label></div>
 <input type="file" id="decoin" accept="image/*" multiple style="display:none">
 <div class="row"><span>올린 배경 사진 <span id="decoN">0</span>장</span><button id="decoDel" style="height:44px;color:var(--soft)">모두 지우기</button></div>
@@ -121,8 +123,8 @@ const wd=['일','월','화','수','목','금','토'];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function months(d){return Math.max(0,(d.getFullYear()-2026)*12+d.getMonth()-11)}
 function routine(d){
-  const m=months(d),b=S.base.b+S.inc.b*m,j=S.base.j+S.inc.j*m;
-  const r=[{id:'r-b',t:'버피 '+b+'개',w:1000},{id:'r-j',t:'줄넘기 '+j+'개',w:1000}];
+  const m=months(d),b=S.base.b+S.inc.b*m,j=S.base.j+S.inc.j*m,pl=(S.base.p??30)+(S.inc.p??0)*m;
+  const r=[{id:'r-b',t:'버피 '+b+'개 or 플랭크 '+pl+'초',w:1000},{id:'r-j',t:'줄넘기 '+j+'개',w:1000}];
   const w=d.getDay();if(w>0&&w<6)r.push({id:'r-x',t:'복싱장 출석',w:100});
   return r;
 }
@@ -163,8 +165,8 @@ $('pic').addEventListener('change',e=>{
   r.readAsDataURL(f);e.target.value='';
 });
 $('delpic').onclick=()=>{delete S.pics[key(cur)];save();pic()};
-[['sb','base','b'],['sj','base','j'],['ib','inc','b'],['ij','inc','j']].forEach(([id,g,k])=>{
-  const el=$(id);el.value=S[g][k];
+[['sb','base','b'],['sj','base','j'],['sp','base','p'],['ib','inc','b'],['ij','inc','j'],['ip','inc','p']].forEach(([id,g,k])=>{
+  const el=$(id);el.value=S[g][k]??(k==='p'&&g==='base'?30:0);
   el.addEventListener('input',()=>{const v=parseInt(el.value,10);S[g][k]=isNaN(v)?0:Math.max(0,v);save();render()});
 });
 const spots=[[3,8,-12],[78,4,10],[2,46,8],[80,40,-8],[6,82,14],[76,84,-10]];

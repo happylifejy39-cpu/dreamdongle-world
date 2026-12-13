@@ -80,7 +80,7 @@ h2 .ti{margin-right:8px}
 .tip .tend{margin:0;text-align:center;font-weight:700}
 .mbr{display:none}
 .lead,.slogan,.sub,.reason,.meta,.card .name,.prow .info,.pbtn .name,.empty,.notice{text-wrap:balance}
-@media(max-width:640px){.mbr{display:block}.card .btn{white-space:nowrap;font-size:.88rem;padding-left:8px;padding-right:8px}.tab{padding:0 12px;font-size:.92rem;min-height:42px;gap:4px}#tabs.tabs,#eduTabs.tabs,#tipTabs.tabs{gap:6px;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-right:-16px;padding:2px 16px 8px 0}#tabs.tabs::-webkit-scrollbar,#eduTabs.tabs::-webkit-scrollbar,#tipTabs.tabs::-webkit-scrollbar{display:none}#tabs .tab,#eduTabs .tab,#tipTabs .tab{flex:none;white-space:nowrap;padding:0 12px;font-size:.92rem;min-height:42px;gap:4px}h2{font-size:1.7rem}}
+@media(max-width:640px){.mbr{display:block}.card .btn{white-space:nowrap;font-size:.88rem;padding-left:8px;padding-right:8px}.tab{padding:0 12px;font-size:.92rem;min-height:42px;gap:4px}#tabs.tabs,#eduTabs.tabs{gap:6px;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-right:-16px;padding:2px 16px 8px 0}#tabs.tabs::-webkit-scrollbar,#eduTabs.tabs::-webkit-scrollbar::-webkit-scrollbar{display:none}#tabs .tab,#eduTabs .tab{flex:none;white-space:nowrap;padding:0 12px;font-size:.92rem;min-height:42px;gap:4px}h2{font-size:1.7rem}}
 .lead{color:var(--muted);margin:0 0 20px}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
 .tab{min-height:46px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;font-size:1rem;font-weight:600;display:inline-flex;align-items:center;gap:6px;transition:background .15s,border-color .15s}
@@ -309,7 +309,8 @@ details.more>summary::after{color:#1f8a5b}
 :focus-visible{outline-color:#1f8a5b}
 /* keep text vertically centered inside background boxes */
 .btn,.badge,.trust,.tab,nav a,.quick a,.tip .tb,.tag,.feat,.pbtn .cat,.tab .n,details.more>summary{display:inline-flex;align-items:center;justify-content:center;line-height:1.3;text-align:center;vertical-align:middle}
-.notice{display:flex;align-items:center;justify-content:center}
+.notice{display:block;text-align:center;word-break:keep-all;overflow-wrap:normal;line-height:1.75;letter-spacing:-.01em;text-wrap:pretty}
+.notice .fee{white-space:nowrap}
 #story .lead{word-break:keep-all;line-height:1.75}
 .storycard p{display:block;-webkit-line-clamp:unset;overflow:visible;word-break:keep-all;line-height:1.75}
 .sharecard .affiliate-note{flex:none;font-size:.78rem;line-height:1.6;word-break:keep-all}
@@ -341,7 +342,7 @@ details.more>summary::after{color:#1f8a5b}
 <header>
   <div class="wrap bar">
     <a class="logo" href="#home">꿈동글 월드</a>
-    <nav id="nav" aria-label="주 메뉴"><a href="#share">자료 나눔</a><a href="#edu">교육</a><a href="#groupbuy">추천템</a><a href="#tips">꿀정보</a><a href="#channels">채널</a></nav>
+    <nav id="nav" aria-label="주 메뉴"><a href="#share">자료 나눔</a><a href="#edu">교육</a><a href="#groupbuy">추천템</a><a href="#channels">내 채널 모음</a></nav>
     <button class="icon-btn" id="themeBtn" aria-label="다크모드 전환" type="button">🌙</button>
     <button class="icon-btn" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false" type="button">☰</button>
   </div>
@@ -424,16 +425,9 @@ details.more>summary::after{color:#1f8a5b}
     </div>
   </section>
 
-  <section id="tips" aria-labelledby="tipsT">
-    <h2 id="tipsT">꿀정보</h2>
-    <p class="lead">알아두면 돈이 되는 할인·혜택 정보를<br class="mbr"> 모아 두었어요.</p>
-    <div class="tipnav"><span class="hint">옆으로 넘겨 보세요 👉</span><button type="button" id="tipPrev" aria-label="이전 카드">‹</button><button type="button" id="tipNext" aria-label="다음 카드">›</button></div>
-    <div class="tabs" role="tablist" aria-label="꿀정보 분류" id="tipTabs"></div>
-    <div class="tipgrid" id="tipGrid"></div>
-  </section>
 
   <section id="channels" aria-labelledby="chT">
-    <h2 id="chT">채널</h2>
+    <h2 id="chT">내 채널 모음</h2>
     <p class="lead">꿈동글을 만날 수 있는 모든 채널이에요.</p>
     <div class="plist" id="chList"></div>
   </section>
@@ -523,58 +517,6 @@ const eduInfo = [
   { id: 'e-030', name: 'Cambridge English', type: '영어 학습', region: '', url: 'https://www.cambridgeenglish.org/' },
   { id: 'e-031', name: 'Duolingo', type: '영어 학습', region: '', url: 'https://www.duolingo.com/' },
 ];
-/* 꿀정보: 할인·혜택 정보 카드 (확인된 내용만 입력하세요)
-   항목: id, cat(장보기 / 여행 / 숙박 중 하나), badge(작은 라벨), title, sub, perks[](혜택), howto[](받는 법), code(코드), codeLabel, note(주의), end(마무리 문구), url, btn(버튼 글자) */
-const TIP_CATS = ['장보기', '여행', '숙박'];
-const TIP_ICON = { '전체': '🌟', '장보기': '🛒', '여행': '✈️', '숙박': '🏨' };
-const TIP_COLOR = { '장보기': '#86cf8f', '여행': '#f4a77a', '숙박': '#b4a6ee' };
-let tipCur = '전체';
-const tips = [
-  {
-    id: 'tip-001', cat: '숙박', badge: '숙박 쿠폰', title: '여기어때 1.5만 추가할인 받기', sub: '친구가 보내준 쿠폰 선물이 도착했어요!',
-    perks: ['국내 숙박 전용 +5,000원 추가할인', '해외 숙소 전용 +10,000원 추가할인', '다른 쿠폰과 함께 사용 가능해요!'],
-    code: 'D5QVRXLJ',
-    note: '※ 여기어때 최초 가입 후 72시간 내에 코드를 입력해야 해요.',
-    end: '국내부터 해외여행까지, 여기어때에서 할인 받아 예약하세요!',
-    url: 'https://goodchoice.onelink.me/C4wC/1zvmblhf', btn: '초대링크로 가입하고 쿠폰 받기'
-  },
-  {
-    id: 'tip-008', cat: '장보기', badge: '신규 가입', title: '마켓컬리 친구 초대 · 첫 주문 무료배송', sub: '친구가 쿠폰을 선물했어요!',
-    perks: ['첫 주문 무료배송 13,000원 상당 혜택'],
-    code: 'coffee0402', codeName: '추천인 코드',
-    url: 'https://www.kurly.com/events/member/friends/referee?referralCode=r00Y5UdoU', btn: '초대링크로 컬리 쿠폰 받기'
-  },
-  {
-    id: 'tip-003', cat: '장보기', badge: '패션 혜택', title: '무신사 친구 초대 혜택 받기', sub: '초대받은 친구가 받는 3가지 혜택!',
-    perks: ['혜택 1 · 친구 가입 적립금 5천원', '혜택 2 · 첫 구매 특가 웰컴딜', '혜택 3 · 첫 구매 할인 쿠폰'],
-    url: 'http://mss.kr/sh/ae6c8191', btn: '초대링크로 무신사 가입하기'
-  },
-  {
-    id: 'tip-004', cat: '장보기', badge: '10월 이벤트', title: 'KREAM(크림) 친구 초대', sub: '10월 친구 초대 이벤트!',
-    perks: ['5천 포인트 + 최대 85,000원 쿠폰'],
-    code: 'V0FQNMMDX', codeName: '추천 코드',
-    url: 'https://krea.my/V0FQNMMDX', btn: '추천 링크로 크림 가입하기'
-  },
-  {
-    id: 'tip-005', cat: '장보기', badge: '신규 가입', title: 'CJ더마켓 친구 초대 · 5천원 적립금', sub: '친구가 5,000원 적립금을 선물했어요!',
-    perks: ['초대 받아 신규 가입 시 5천원 적립금', '가입 후 초대 코드를 등록하고 적립금을 확인해 보세요!'],
-    code: 'QGQO4948', codeName: '초대코드',
-    url: 'https://m.cjthemarket.com/mo/invite/v1/page/join?inviteCd=QGQO4948&utm_source=joinmk&utm_medium=af_affi&utm_campaign=joinmk&code=joinmk', btn: '초대코드 입력하러 가기'
-  },
-  {
-    id: 'tip-006', cat: '장보기', badge: '인테리어', title: '오늘의집 친구 초대 · 5천원 적립금', sub: '친구초대로 가입하면 혜택이 있어요!',
-    perks: ['친구초대로 가입 시 적립금 5천원'],
-    code: 'LOKPA4HX', codeName: '초대코드',
-    url: 'https://ozip.me/n684VGb', btn: '초대링크로 오늘의집 가입하기'
-  },
-  {
-    id: 'tip-007', cat: '장보기', badge: '건강식품', title: '대상 웰라이프 추천코드 · 적립금 3,000원', sub: '가입 시 추천코드를 입력하면 적립금을 바로 드려요!',
-    perks: ['추천인코드 등록 시 3,000원 적립금 지급', '등록 후 첫 구매 시 3,000원 적립금 추가 지급 (구매확정 시 자동 지급)'],
-    code: 'W1LCVI', codeName: '추천코드',
-    note: '※ 추천인코드는 가입 후 5일 이내에만 등록할 수 있어요.',
-    url: 'https://www.wellife.co.kr/users/join-us?rc=W1LCVI', btn: '대상 웰라이프 회원가입하기'
-  },
-];
 const channels = [
   { id: 'naver-influencer', name: '네이버 인플루언서', description: '추천 아이템과 콘텐츠를 한곳에서 보여 드려요.', url: 'https://in.naver.com/happylifejy', icon: '🟢' },
   { id: 'blog',      name: '꿈동글 블로그',     description: '솔직한 후기와 상세 리뷰를 기록해요.', url: 'https://blog.naver.com/lovingyou39', icon: '📝' },
@@ -638,50 +580,6 @@ function renderProducts() {
 $('#tabs').addEventListener('click', (e) => {
   const b = e.target.closest('.tab'); if (!b) return;
   current = b.dataset.cat; renderTabs(); renderProducts();
-});
-
-/* 꿀정보 */
-function renderTipTabs() {
-  const cnt = (c) => tips.filter((t) => t.cat === c).length; /* 개수가 많은 분류부터 (같으면 원래 순서) */
-  const sorted = TIP_CATS.map((c, i) => [c, i]).sort((x, y) => cnt(y[0]) - cnt(x[0]) || x[1] - y[1]).map((x) => x[0]);
-  $('#tipTabs').innerHTML = ['전체', ...sorted].map((c) => {
-    const n = c === '전체' ? tips.length : tips.filter((t) => t.cat === c).length;
-    const st = TIP_COLOR[c] ? ` style="--c:${TIP_COLOR[c]};--tc:#16344f"` : '';
-    return `<button class="tab" role="tab" type="button" aria-selected="${c === tipCur}"${st} data-t="${esc(c)}"><span aria-hidden="true">${TIP_ICON[c]}</span>${esc(c)}<span class="n">${n}</span></button>`;
-  }).join('');
-}
-function renderTips() {
-  const list = tips.filter((t) => tipCur === '전체' || t.cat === tipCur);
-  $('#tipGrid').scrollLeft = 0;
-  if (!list.length) { $('#tipGrid').innerHTML = '<div class="empty" style="flex:1">이 분류의 꿀정보를 준비 중이에요.</div>'; return; }
-  $('#tipGrid').innerHTML = list.map((t) => {
-    const u = safeUrl(t.url);
-    const ul = (a) => a && a.length ? `<ul>${a.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
-    return `<article class="tip"${TIP_COLOR[t.cat] ? ` style="--c:${TIP_COLOR[t.cat]}"` : ''}>
-      <div class="th"><span class="tb">${TIP_ICON[t.cat] ? TIP_ICON[t.cat] + ' ' : ''}${esc(t.cat || '꿀정보')}</span>${t.badge ? `<span class="tbs">${esc(t.badge)}</span>` : ''}</div>
-      <h3>${esc(t.title)}</h3>
-      ${t.sub ? `<p class="tsub">${esc(t.sub)}</p>` : ''}
-      ${ul(t.perks)}
-      ${t.howto ? `<div class="tsec">▶ 쿠폰 선물 받는 법</div>${ul(t.howto)}` : ''}
-      ${t.code ? `${t.codeLabel ? `<div class="tsec">▶ ${esc(t.codeLabel)}</div>` : ''}${ul(t.codeSteps)}<div class="tcode"><span>${esc(t.codeName || '초대코드')}</span><code>${esc(t.code)}</code><button type="button" class="tcopy" data-code="${esc(t.code)}">복사</button></div>` : ''}
-      ${t.note ? `<p class="tnote">${esc(t.note)}</p>` : ''}
-      ${t.end ? `<p class="tend">${esc(t.end)}</p>` : ''}
-      ${u ? `<a class="btn" href="${esc(u)}" target="_blank" rel="noopener noreferrer sponsored">${esc(t.btn || '바로 가기')}</a>` : '<span class="btn" role="link" aria-disabled="true">링크 준비 중</span>'}
-    </article>`;
-  }).join('');
-}
-$('#tipTabs').addEventListener('click', (e) => {
-  const b = e.target.closest('.tab'); if (!b) return;
-  tipCur = b.dataset.t; renderTipTabs(); renderTips();
-});
-const tipStep = (d) => { const g = $('#tipGrid'); const c = g.querySelector('.tip'); g.scrollBy({ left: d * ((c ? c.offsetWidth : 300) + 14), behavior: 'smooth' }); };
-$('#tipPrev').addEventListener('click', () => tipStep(-1));
-$('#tipNext').addEventListener('click', () => tipStep(1));
-$('#tipGrid').addEventListener('click', (e) => {
-  const b = e.target.closest('.tcopy'); if (!b) return;
-  const code = b.dataset.code, done = () => { b.textContent = '복사됨 ✓'; setTimeout(() => { b.textContent = '복사'; }, 1800); };
-  const fallback = () => { const ta = document.createElement('textarea'); ta.value = code; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (x) { b.textContent = code; } ta.remove(); };
-  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(done, fallback); else fallback();
 });
 
 /* 교육 정보 (탭: 박물관 / 과학관 / 학습사이트 / 영어 학습) */
@@ -781,7 +679,6 @@ if (EDIT) {
   document.body.classList.add('editing');
   const LISTS = [
     { key: '공동구매', box: '#gbGrid', fn: 'renderGroupBuys', arr: groupBuys, vis: liveGroupBuys, sel: '.card', h: false },
-    { key: '꿀정보', box: '#tipGrid', fn: 'renderTips', arr: tips, vis: () => tips.filter((t) => tipCur === '전체' || t.cat === tipCur), sel: '.tip', h: true },
     { key: '쇼핑 PICK', box: '#grid', fn: 'renderProducts', arr: products, vis: () => products.filter((p) => current === '전체' || p.category === current), sel: '.pbtn', h: false },
   ];
   const move = (L, a, b) => {
@@ -911,8 +808,8 @@ async function loadGbCsv() {
   return false;
 }
 async function loadGroupBuysFromSheet() { if (!(await loadGbJsonp())) await loadGbCsv(); /* 둘 다 안 되면 기본 목록 유지 */ }
-renderTabs(); renderProducts(); renderGroupBuys(); renderTipTabs();
-loadGroupBuysFromSheet(); renderTips(); renderEduTabs(); renderEdu(); renderChannels();
+renderTabs(); renderProducts(); renderGroupBuys();
+loadGroupBuysFromSheet(); renderEduTabs(); renderEdu(); renderChannels();
 
 </script>
 </body>

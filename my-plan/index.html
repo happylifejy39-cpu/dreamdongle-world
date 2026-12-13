@@ -98,12 +98,12 @@ summary{cursor:pointer;font-size:18px;min-height:32px}
 </style>
 <details>
 <summary>운동 개수 설정</summary>
-<div class="row">버피 or 플랭크 칸 — 기준 버피 개수 (2026년 12월)<input type="number" id="sb" min="0"></div>
+<div class="row">버피 or 플랭크 — 기준 버피 개수 (2026년 12월)<input type="number" id="sb" min="0"></div>
 <div class="row">기준 줄넘기 (2026년 12월)<input type="number" id="sj" min="0"></div>
-<div class="row">기준 플랭크 초 (2026년 12월)<input type="number" id="sp" min="0"></div>
-<div class="row">버피 한 달마다 늘릴 개수<input type="number" id="ib" min="0"></div>
+<div class="row">버피 or 플랭크 — 기준 플랭크 초 (2026년 12월)<input type="number" id="sp" min="0"></div>
+<div class="row">버피 or 플랭크 — 버피 한 달마다 늘릴 개수<input type="number" id="ib" min="0"></div>
 <div class="row">줄넘기 한 달마다 늘릴 개수<input type="number" id="ij" min="0"></div>
-<div class="row">플랭크 한 달마다 늘릴 초<input type="number" id="ip" min="0"></div>
+<div class="row">버피 or 플랭크 — 플랭크 한 달마다 늘릴 초<input type="number" id="ip" min="0"></div>
 <div class="row">배경 꾸미기 사진 (여러 장 가능)<label for="decoin" style="height:44px;padding:0 14px;border-radius:12px;background:var(--acc);color:#6e4828;display:flex;align-items:center;cursor:pointer">올리기</label></div>
 <input type="file" id="decoin" accept="image/*" multiple style="display:none">
 <div class="row"><span>올린 배경 사진 <span id="decoN">0</span>장</span><button id="decoDel" style="height:44px;color:var(--soft)">모두 지우기</button></div>
@@ -125,7 +125,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 function months(d){return Math.max(0,(d.getFullYear()-2026)*12+d.getMonth()-11)}
 function routine(d){
   const m=months(d),b=S.base.b+S.inc.b*m,j=S.base.j+S.inc.j*m,pl=(S.base.p??30)+(S.inc.p??0)*m;
-  const r=[{id:'r-b',t:'버피 or 플랭크',sub:'버피 '+b+'개 · 플랭크 '+pl+'초',w:1000},{id:'r-j',t:'줄넘기 '+j+'개',w:1000}];
+  const r=[{id:'r-bp',t:'버피 or 플랭크',sub:'버피 '+b+'개 · 플랭크 '+pl+'초',w:1000},{id:'r-j',t:'줄넘기 '+j+'개',w:1000}];
   const w=d.getDay();if(w>0&&w<6)r.push({id:'r-x',t:'복싱장 출석',w:100});
   return r;
 }
@@ -144,6 +144,7 @@ function render(){
   const t=new Date();t.setHours(0,0,0,0);$('today').style.visibility=+t===+cur?'hidden':'visible';
 }
 S.pics=S.pics||{};
+for(const k in S.days){const dn=S.days[k].done||{};if('r-b' in dn){if(dn['r-b'])dn['r-bp']=true;delete dn['r-b'];save()}}
 if(S.pic){S.pics[key(cur)]=S.pic;S.pic=null;save()}
 function pic(){
   const f=$('frame');f.querySelector('img')?.remove();const src=S.pics[key(cur)];

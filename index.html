@@ -204,7 +204,13 @@ footer strong{color:var(--brown);font-size:1.05rem}
 .hero .identity-sub{color:var(--muted);max-width:560px;margin:0 auto 22px}
 .sharegrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
 .sharecard{background:var(--surface);border:1.5px solid var(--accent);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:8px}
-.sharecard .badge{align-self:flex-start;font-size:.74rem;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--accent);color:var(--accent-text)}
+.sharecard .badge{align-self:flex-start;display:inline-flex;align-items:center;justify-content:center;min-height:26px;line-height:1;font-size:.74rem;font-weight:800;padding:3px 12px;border-radius:999px;background:var(--accent);color:var(--accent-text)}
+.sharecard .cardlinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.sharecard .cardlinks .btn{margin-top:0}
+.sharecard .btn,.edu-feature .btn{display:inline-flex;align-items:center;justify-content:center;line-height:1;text-align:center}
+.edu-feature{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));margin:0 0 34px}
+.edu-subhead{margin:8px 0 6px;font-size:1.25rem;line-height:1.35;color:var(--brown)}
+.edu-sublead{margin:0 0 18px;color:var(--muted)}
 .sharecard h3{margin:0;font-size:1.25rem;line-height:1.35;color:var(--brown)}
 .sharecard p{margin:0;color:var(--muted);flex:1}
 .sharecard .btn{align-self:flex-start;margin-top:6px}
@@ -264,12 +270,51 @@ footer strong{color:var(--brown);font-size:1.05rem}
         <p>초5는 힌트만, 중1은 틀린 이유 찾기. EBS AI이솦을 우리 집에서 쓰는 법을 정리했어요.</p>
         <a class="btn" href="https://www.instagram.com/p/Dg3lgLpCcmI/" target="_blank" rel="noopener">인스타에서 보기</a>
       </article>
+      <article class="sharecard">
+        <span class="badge">무료 나눔</span>
+        <h3>학원 없이 집공부, 기출은 어디서?</h3>
+        <p>학교 기출부터 과목별 사이트까지 정리했어요. 인스타 댓글에 “기출” 남기셔도 되고, 여기서 바로 받아 가셔도 돼요.</p>
+        <div class="cardlinks">
+          <a class="btn" href="exam-sites.pdf" download>정리본 PDF 받기</a>
+          <a class="btn" href="https://www.zocbo.com/" target="_blank" rel="noopener noreferrer">족보닷컴</a>
+        </div>
+      </article>
     </div>
   </section>
 
   <section id="edu" aria-labelledby="eduT">
     <h2 id="eduT"><span class="ti" aria-hidden="true">🏛️</span>교육 정보</h2>
-    <p class="lead">아이와 함께 가기 좋은 박물관·과학관과<br class="mbr"> 도움 되는 학습·영어 사이트를 모아 두었어요.</p>
+    <p class="lead">학원 없이 집에서 공부하는 아이들을 위해<br class="mbr"> 자기주도학습 자료와 학습·영어 사이트,<br class="mbr"> 박물관·과학관을 모아 두었어요.</p>
+    <div class="edu-feature sharegrid">
+      <article class="sharecard">
+        <span class="badge">AI 공부</span>
+        <h3>학원 없이 집공부, 모르면 이솦</h3>
+        <p>초5는 힌트만, 중1은 틀린 이유 찾기. EBS AI이솦을 우리 집에서 쓰는 법을 정리했어요.</p>
+        <div class="cardlinks">
+          <a class="btn" href="https://www.instagram.com/p/Dg3lgLpCcmI/" target="_blank" rel="noopener">인스타에서 보기</a>
+          <a class="btn" href="https://www.ebsai.co.kr/" target="_blank" rel="noopener noreferrer">AI이솦 가기</a>
+        </div>
+      </article>
+      <article class="sharecard">
+        <span class="badge">기출 정리</span>
+        <h3>학원 없이 집공부, 기출은 어디서?</h3>
+        <p>학교 기출부터 과목별 사이트까지 정리했어요. 댓글에 “기출” 남기셔도 되고, 여기서 바로 받아 가셔도 돼요.</p>
+        <div class="cardlinks">
+          <a class="btn" href="exam-sites.pdf" download>정리본 PDF 받기</a>
+          <a class="btn" href="https://www.zocbo.com/" target="_blank" rel="noopener noreferrer">족보닷컴</a>
+        </div>
+      </article>
+      <article class="sharecard">
+        <span class="badge">무료 플래너</span>
+        <h3>겨울방학 성적 올리는 플래너</h3>
+        <p>학원 없이 집에서 공부하는 아이들을 위한 겨울방학 플래너예요. 인쇄해서 쓰거나 태블릿에서도 열 수 있어요.</p>
+        <div class="cardlinks">
+          <a class="btn" href="winter-planner.pdf" download>무료 다운로드</a>
+        </div>
+      </article>
+    </div>
+    <h3 class="edu-subhead">자기주도학습·영어·학습 사이트와 박물관·과학관</h3>
+    <p class="edu-sublead">자주 쓰는 학습 사이트를 먼저, 아이와 함께 가기 좋은 박물관·과학관은 뒤에 모아 두었어요.</p>
     <div class="tabs" role="tablist" aria-label="교육 정보 분류" id="eduTabs"></div>
     <div class="pgrid" id="eduGrid"></div>
   </section>
@@ -416,7 +461,7 @@ const groupBuys = [
 /* 교육 정보: type은 박물관 / 과학관 / 학습사이트 / 영어 학습 중 하나.
    공식 주소를 확인한 곳만 url에 넣고, 없으면 비워 두세요 → '링크 준비 중'
    추가 예시: { id: 'e-099', name: '이름', type: '박물관', region: '지역(선택)', url: 'https://...' } */
-const EDU_TABS = ['박물관', '과학관', '학습사이트', '영어 학습'];
+const EDU_TABS = ['학습사이트', '영어 학습', '박물관', '과학관'];
 const eduInfo = [
   { id: 'e-001', name: '국립중앙박물관', type: '박물관', region: '서울', url: 'https://www.museum.go.kr/' },
   { id: 'e-006', name: '국립민속박물관', type: '박물관', region: '서울', url: 'https://www.nfm.go.kr/' },
@@ -427,6 +472,8 @@ const eduInfo = [
   { id: 'e-012', name: '사이언스올 (과학문화포털)', type: '학습사이트', region: '', url: 'https://www.scienceall.com/' },
   { id: 'e-020', name: '대입정보포털 어디가', type: '학습사이트', region: '', url: 'https://www.adiga.kr/man/inf/mainView.do?menuId=PCMANINF1000' },
   { id: 'e-021', name: 'EBS 중학 (무료)', type: '학습사이트', region: '', url: 'https://mid.ebs.co.kr/premium/middle/index' },
+  { id: 'e-032', name: 'EBS AI이솦', type: '학습사이트', region: '', url: 'https://www.ebsai.co.kr/' },
+  { id: 'e-033', name: '족보닷컴 (기출)', type: '학습사이트', region: '', url: 'https://www.zocbo.com/' },
   { id: 'e-023', name: '에듀넷', type: '학습사이트', region: '', url: 'https://www.edunet.net/' },
   { id: 'e-024', name: 'EBSi (대입)', type: '학습사이트', region: '', url: 'https://www.ebsi.co.kr/' },
   { id: 'e-026', name: '학교알리미', type: '학습사이트', region: '', url: 'https://www.schoolinfo.go.kr/' },
@@ -602,7 +649,7 @@ $('#tipGrid').addEventListener('click', (e) => {
 /* 교육 정보 (탭: 박물관 / 과학관 / 학습사이트 / 영어 학습) */
 const EDU_ICON = { '박물관': '🏛️', '과학관': '🔬', '학습사이트': '📚', '영어 학습': '🔤' };
 const EDU_COLOR = { '박물관': '#f4a77a', '과학관': '#62c6dc', '학습사이트': '#86cf8f', '영어 학습': '#b4a6ee' };
-const eduSorted = () => EDU_TABS.map((t, i) => [t, i]).sort((x, y) => eduInfo.filter((e) => e.type === y[0]).length - eduInfo.filter((e) => e.type === x[0]).length || x[1] - y[1]).map((x) => x[0]); /* 카드 많은 탭 먼저 */
+const eduSorted = () => EDU_TABS.slice(); /* 학습사이트 → 영어 → 박물관 → 과학관 순서 유지 */
 let eduCur = eduSorted()[0];
 function renderEduTabs() {
   $('#eduTabs').innerHTML = eduSorted().map((t) =>

@@ -502,14 +502,14 @@ const groupBuys = [
 /* 교육 정보: type은 박물관 / 과학관 / 학습사이트 / 영어 학습 중 하나.
    공식 주소를 확인한 곳만 url에 넣고, 없으면 비워 두세요 → '링크 준비 중'
    추가 예시: { id: 'e-099', name: '이름', type: '박물관', region: '지역(선택)', url: 'https://...' } */
-const EDU_TABS = ['학습사이트', '영어 학습', '박물관', '과학관'];
+const EDU_TABS = ['학습사이트', '영어 학습', '박물관·과학관'];
 const eduInfo = [
-  { id: 'e-001', name: '국립중앙박물관', type: '박물관', region: '서울', url: 'https://www.museum.go.kr/' },
-  { id: 'e-006', name: '국립민속박물관', type: '박물관', region: '서울', url: 'https://www.nfm.go.kr/' },
-  { id: 'e-015', name: '국립어린이청소년도서관', type: '박물관', region: '', url: 'https://www.nlcy.go.kr/' },
-  { id: 'e-022', name: '국립현대미술관', type: '박물관', region: '', url: 'https://www.mmca.go.kr/' },
-  { id: 'e-003', name: '국립중앙과학관', type: '과학관', region: '대전', url: 'https://www.science.go.kr/' },
-  { id: 'e-002', name: '국립과천과학관', type: '과학관', region: '경기', url: 'https://www.sciencecenter.go.kr/' },
+  { id: 'e-002', name: '국립과천과학관', type: '박물관·과학관', region: '경기', url: 'https://www.sciencecenter.go.kr/' },
+  { id: 'e-006', name: '국립민속박물관', type: '박물관·과학관', region: '서울', url: 'https://www.nfm.go.kr/' },
+  { id: 'e-015', name: '국립어린이청소년도서관', type: '박물관·과학관', region: '', url: 'https://www.nlcy.go.kr/' },
+  { id: 'e-003', name: '국립중앙과학관', type: '박물관·과학관', region: '대전', url: 'https://www.science.go.kr/' },
+  { id: 'e-001', name: '국립중앙박물관', type: '박물관·과학관', region: '서울', url: 'https://www.museum.go.kr/' },
+  { id: 'e-022', name: '국립현대미술관', type: '박물관·과학관', region: '', url: 'https://www.mmca.go.kr/' },
   { id: 'e-012', name: '사이언스올 (과학문화포털)', type: '학습사이트', region: '', url: 'https://www.scienceall.com/' },
   { id: 'e-020', name: '대입정보포털 어디가', type: '학습사이트', region: '', url: 'https://www.adiga.kr/man/inf/mainView.do?menuId=PCMANINF1000' },
   { id: 'e-021', name: 'EBS 중학 (무료)', type: '학습사이트', region: '', url: 'https://mid.ebs.co.kr/premium/middle/index' },
@@ -592,10 +592,10 @@ $('#tabs').addEventListener('click', (e) => {
   current = b.dataset.cat; renderTabs(); renderProducts();
 });
 
-/* 교육 정보 (탭: 박물관 / 과학관 / 학습사이트 / 영어 학습) */
-const EDU_ICON = { '박물관': '🏛️', '과학관': '🔬', '학습사이트': '📚', '영어 학습': '🔤' };
-const EDU_COLOR = { '박물관': '#f4a77a', '과학관': '#62c6dc', '학습사이트': '#86cf8f', '영어 학습': '#b4a6ee' };
-const eduSorted = () => EDU_TABS.slice(); /* 학습사이트 → 영어 → 박물관 → 과학관 순서 유지 */
+/* 교육 정보 (탭: 학습사이트 / 영어 학습 / 박물관·과학관) */
+const EDU_ICON = { '박물관·과학관': '🏛️', '학습사이트': '📚', '영어 학습': '🔤' };
+const EDU_COLOR = { '박물관·과학관': '#62c6dc', '학습사이트': '#86cf8f', '영어 학습': '#b4a6ee' };
+const eduSorted = () => EDU_TABS.slice(); /* 학습사이트 → 영어 학습 → 박물관·과학관 순서 유지 */
 let eduCur = eduSorted()[0];
 function renderEduTabs() {
   $('#eduTabs').innerHTML = eduSorted().map((t) =>

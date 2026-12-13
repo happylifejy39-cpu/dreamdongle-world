@@ -214,6 +214,31 @@ footer strong{color:var(--brown);font-size:1.05rem}
 .sharecard h3{margin:0;font-size:1.25rem;line-height:1.35;color:var(--brown)}
 .sharecard p{margin:0;color:var(--muted);flex:1}
 .sharecard .btn{align-self:flex-start;margin-top:6px}
+
+/* readability + vertical centering (lee 2026-12-13) */
+.hero{padding:64px 0 52px}
+.hero .eyebrow{line-height:1.5;margin-bottom:10px}
+.hero h1{line-height:1.2;margin:0 0 18px}
+.hero .identity{line-height:1.5;margin:0 auto 10px}
+.hero .slogan{line-height:1.45;margin:0 auto 14px;max-width:600px}
+.hero .identity-sub{line-height:1.75;margin:0 auto 30px;max-width:520px;font-size:1rem}
+.herobtns{gap:12px;margin:0 auto 22px}
+.quick{gap:10px;margin:0 auto;line-height:1.4}
+.quick .qlabel{display:inline-flex;align-items:center;min-height:42px;line-height:1.3}
+.btn,.quick a,.tab,.badge,.tip .tb,.tag,.feat,.pbtn .cat,.tab .n,.sharecard .badge{display:inline-flex;align-items:center;justify-content:center;line-height:1.3;text-align:center;vertical-align:middle}
+.btn{min-height:48px;padding-top:10px;padding-bottom:10px}
+.quick a{min-height:44px;padding-top:9px;padding-bottom:9px}
+.tab{min-height:48px;padding-top:10px;padding-bottom:10px;line-height:1.3}
+.tip .tb,.sharecard .badge{min-height:28px;padding:5px 12px}
+.tag,.feat{min-height:24px;padding:3px 8px}
+.pbtn .cat{min-height:24px;padding:3px 10px}
+.tab .n{min-height:22px;padding:2px 8px}
+.notice{display:flex;align-items:center;justify-content:center;line-height:1.65;min-height:52px}
+.fchips button,.tip .tcopy,.prow .btn,.icon-btn{display:inline-flex;align-items:center;justify-content:center;line-height:1.3}
+.lead{line-height:1.75;margin-bottom:24px}
+.sharecard p,.tip .tsub,.edu-sublead{line-height:1.7}
+.sharecard h3,.tip h3{line-height:1.45}
+@media(max-width:640px){.hero{padding:48px 0 40px}.hero h1{margin-bottom:14px}.hero .slogan{margin-bottom:12px}.hero .identity-sub{margin-bottom:26px;line-height:1.8}.herobtns{margin-bottom:20px}}
 </style>
 </head>
 <body>

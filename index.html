@@ -367,7 +367,7 @@ details.more[open]>summary::after{content:'－'}
     <p class="lead">지금 진행 중인 공동구매와 직접 써 보고 고른 추천템이에요.</p>
     <div class="grid" id="gbGrid"></div>
     <div id="picks">
-    <h3 class="edu-subhead" id="picksT">꿈동글 Pick</h3>
+    <h3 class="edu-subhead" id="picksT">쇼핑 PICK</h3>
     <p class="edu-sublead">원하는 제품을 누르면 쇼핑 페이지로 이동해요.</p>
     <div class="tabs" role="tablist" aria-label="카테고리" id="tabs"></div>
     <div class="pgrid" id="grid"></div>
@@ -481,7 +481,7 @@ const products = [
 ];
 
 /* ---- 공동구매 ----
-   꿈동글 Pick과는 별도 게시판이에요. 블록을 복사해서 추가하세요.
+   쇼핑 PICK과는 별도 게시판이에요. 블록을 복사해서 추가하세요.
    - priceRange: 가격대. 비워 두면 '최저가'로 자동 표시돼요.
    - period: 진행 기간 (예: '10/25 ~ 10/31'). 비워 두면 '재고 소진 시 예고 없이 마감'으로 자동 표시돼요.
    - endDate: 마감일 'YYYY-MM-DD' (예: '2026-10-31'). 적어 두면 마감일이 지난 뒤 자동으로 사라져요. 기한이 없으면 아예 빼세요.
@@ -785,7 +785,7 @@ if (EDIT) {
   document.body.classList.add('editing');
   const LISTS = [
     { key: '공동구매', box: '#gbGrid', fn: 'renderGroupBuys', arr: groupBuys, vis: liveGroupBuys, sel: '.card', h: false },
-    { key: '꿈동글 Pick', box: '#grid', fn: 'renderProducts', arr: products, vis: () => products.filter((p) => current === '전체' || p.category === current), sel: '.pbtn', h: false },
+    { key: '쇼핑 PICK', box: '#grid', fn: 'renderProducts', arr: products, vis: () => products.filter((p) => current === '전체' || p.category === current), sel: '.pbtn', h: false },
     { key: '꿀정보', box: '#tipGrid', fn: 'renderTips', arr: tips, vis: () => tips.filter((t) => tipCur === '전체' || t.cat === tipCur), sel: '.tip', h: true },
   ];
   const move = (L, a, b) => {

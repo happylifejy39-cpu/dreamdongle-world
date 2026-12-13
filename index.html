@@ -241,28 +241,28 @@ footer strong{color:var(--brown);font-size:1.05rem}
 @media(max-width:640px){.hero{padding:48px 0 40px}.hero h1{margin-bottom:14px}.hero .slogan{margin-bottom:12px}.hero .identity-sub{margin-bottom:26px;line-height:1.8}.herobtns{margin-bottom:20px}}
 
 /* instagram-aligned redesign (lee approved 2026-12-13) */
-:root{--bg:#fffaf5;--surface:#ffffff;--text:#21323a;--muted:#687982;--line:#e8e1d8;--accent:#9fdcd2;--accent-text:#07332f;--brown:#0f766e;--ink:#0f766e;--on:#07332f;--coral:#f2765c}
-:root[data-theme="dark"]{--bg:#10201e;--surface:#18302d;--text:#eef7f4;--muted:#aec6c0;--line:#2b4a45;--accent:#5fc4b5;--accent-text:#06231f;--brown:#8fe0d2;--ink:#8fe0d2;--on:#06231f;--coral:#ff9a85}
+:root{--bg:#f2fffb;--surface:#ffffff;--text:#17323a;--muted:#5f7a7d;--line:#d7f3ea;--accent:#7ff0d2;--accent-text:#004d40;--brown:#00a98f;--ink:#008f7a;--on:#004d40;--coral:#ff7a5c}
+:root[data-theme="dark"]{--bg:#0b2420;--surface:#14332d;--text:#effffa;--muted:#b8e6da;--line:#24584e;--accent:#5ff2cf;--accent-text:#00382e;--brown:#7ff0d2;--ink:#7ff0d2;--on:#00382e;--coral:#ffa08a}
 .logo{color:var(--brown)}
 nav a{display:inline-flex;align-items:center;min-height:44px;line-height:1.3}
 .hero{padding:64px 0 48px}
 .hero .eyebrow{letter-spacing:.08em;font-size:.95rem;color:var(--coral);margin-bottom:14px}
 .hero h1{font-size:clamp(2.3rem,8vw,3.8rem);color:var(--text);margin-bottom:16px}
-.hero .identity{color:var(--brown);font-size:1.05rem;margin-bottom:12px}
+.hero .identity{color:var(--brown);font-size:1.05rem;margin-bottom:8px}
 .hero .identity-sub{font-size:1.05rem;line-height:1.8;max-width:560px;margin-bottom:32px}
 .herobtns{margin-bottom:0}
 .btn{background:var(--brown);color:#fff;min-height:52px;padding:12px 24px}
 :root[data-theme="dark"] .btn{color:#06231f}
 .btn.secondary{background:var(--surface);color:var(--brown);border:2px solid var(--brown)}
 .btn:hover,.btn:focus-visible{transform:translateY(-1px)}
-.trust{display:inline-flex;align-items:center;justify-content:center;min-height:32px;line-height:1.3;margin-top:22px;padding:5px 14px;border-radius:999px;background:#ffe7df;color:#9a3b26;font-size:.85rem;font-weight:800}
+.trust{display:inline-flex;align-items:center;justify-content:center;min-height:32px;line-height:1.3;margin:0 auto 18px;padding:5px 14px;border-radius:999px;background:#ffe7df;color:#9a3b26;font-size:.85rem;font-weight:800}
 :root[data-theme="dark"] .trust{background:#4a2d26;color:#ffb59f}
 h2{color:var(--text)}h2::after{background:var(--coral)}
 section{padding:44px 0}
 .sharecard{border:1px solid var(--line);box-shadow:0 4px 18px rgba(33,50,58,.05)}
 .sharecard h3{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sharecard p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.sharecard .badge{background:#d9f2ec;color:#075e55}
+.sharecard .badge{background:#c9f8ea;color:#006b5a}
 .sharecard .badge.coral{background:#ffe7df;color:#9a3b26}
 .sharecard .btn{align-self:flex-start}
 .storycard p{-webkit-line-clamp:2}
@@ -280,7 +280,7 @@ details.more[open]>summary::after{content:'－'}
 <header>
   <div class="wrap bar">
     <a class="logo" href="#home">꿈동글 월드</a>
-    <nav id="nav" aria-label="주 메뉴"><a href="#share">나눔</a><a href="#edu">교육</a><a href="#groupbuy">추천템</a><a href="#channels">채널</a></nav>
+    <nav id="nav" aria-label="주 메뉴"><a href="#share">자료 나눔</a><a href="#edu">교육</a><a href="#groupbuy">추천템</a><a href="#channels">채널</a></nav>
     <button class="icon-btn" id="themeBtn" aria-label="다크모드 전환" type="button">🌙</button>
     <button class="icon-btn" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false" type="button">☰</button>
   </div>
@@ -292,20 +292,20 @@ details.more[open]>summary::after{content:'－'}
     <div class="eyebrow">꿈동글 월드</div>
     <h1>학원 없이,<br>집에서 공부해요</h1>
     <p class="identity">@꿈동글 · 초5 중1 엄마</p>
+    <span class="trust">네이버 교육·어학 인플루언서</span>
     <p class="identity-sub">자기주도학습 자료와 공부 간식,<br>우리 집에서 실제로 쓰는 것만 모아뒀어요.</p>
     <div class="herobtns">
       <a class="btn" href="#share">무료 자료 받기</a>
       <a class="btn secondary" href="#edu">교육 정보 보기</a>
     </div>
-    <span class="trust">네이버 교육·어학 인플루언서</span>
   </div>
 
   <section id="share" aria-labelledby="shareT">
-    <h2 id="shareT">지금 나눔 중</h2>
+    <h2 id="shareT">지금 자료 나눔 중</h2>
     <p class="lead">인스타에서 나눈 무료 자료를 여기서 바로 받아 가세요.</p>
     <div class="sharegrid">
       <article class="sharecard">
-        <span class="badge coral">댓글 “플래너” · 무료 나눔</span>
+        <span class="badge coral">플래너 무료 나눔!</span>
         <h3>겨울방학 성적 올리는 플래너</h3>
         <p>겨울방학 4주 계획부터 하루 루틴·피드백까지. 인쇄하거나 태블릿에서 바로 써요.</p>
         <a class="btn" href="winter-planner.pdf" download>무료 다운로드</a>

@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-title" content="용돈벌이 계획표">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="claude:search" content="베이지색 하루 할 일 체크리스트 앱입니다. 날짜를 넘기며 평일·주말 운동 루틴(버피 또는 플랭크, 줄넘기, 복싱장 출석)과 직접 추가한 운동·할 일(원하는 금액 설정 가능)을 체크하고, 완료한 운동마다 용돈(버피·플랭크·줄넘기 1000원, 복싱장 100원)이 쌓여 오늘·이번 달·전체 합계가 보입니다. 날짜마다 다른 사진을 위쪽 칸에, 배경에도 원하는 이미지를 직접 올릴 수 있고, 버피와 줄넘기 개수는 매달 설정한 만큼 자동으로 늘어납니다. 스톱워치와 타이머(플랭크 시간 프리셋)로 운동 시간도 잴 수 있습니다. 투두리스트, 데일리 플래너, 운동 습관 기록 앱.">
+<meta name="claude:search" content="베이지색 하루 할 일 체크리스트 앱입니다. 날짜를 넘기며 평일·주말 운동 루틴(버피 또는 플랭크, 줄넘기 또는 러닝, 복싱장 출석)과 직접 추가한 운동·할 일(원하는 금액 설정 가능)을 체크하고, 완료한 운동마다 용돈(버피·플랭크·줄넘기 1000원, 복싱장 100원)이 쌓여 오늘·이번 달·전체 합계가 보입니다. 날짜마다 다른 사진을 위쪽 칸에, 배경에도 원하는 이미지를 직접 올릴 수 있고, 버피와 줄넘기 개수는 매달 설정한 만큼 자동으로 늘어납니다. 스톱워치와 타이머(플랭크 시간 프리셋)로 운동 시간도 잴 수 있습니다. 투두리스트, 데일리 플래너, 운동 습관 기록 앱.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff1cc,#2a2219);--card:light-dark(#fffaeb,#3a2f24);--ink:light-dark(#6e4828,#f1e2c8);--line:light-dark(#d6c2a2,#5c4a37);--acc:light-dark(#f2c46e,#e0a94a);--soft:light-dark(#b9a07c,#a48d6c)}
@@ -112,7 +112,7 @@ h1{font-size:44px;line-height:1.05;margin:4px 0 8px;font-weight:400}
 <div class="tbtn"><button id="tGo">시작</button><button id="tReset">초기화</button></div>
 </section>
 <div class="money"><div><small>오늘 번 돈</small><b id="mToday"></b></div><div><small id="mMonL">이번 달 합계</small><b id="mMon"></b></div><div><small>전체 합계</small><b id="mTot"></b></div></div>
-<p class="note" style="text-align:center">플랭크 or 버피 1000원, 줄넘기 1000원은 매일, 복싱장 출석 100원은 평일만 받을 수 있어요. 같은 일은 하루에 한 번만 체크돼요.</p>
+<p class="note" style="text-align:center">플랭크 or 버피 1000원, 줄넘기 or 러닝 1000원은 매일, 복싱장 출석 100원은 평일만 받을 수 있어요. 같은 일은 하루에 한 번만 체크돼요.</p>
 
 <style>
 details{margin-top:18px;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:12px 16px}
@@ -124,17 +124,19 @@ summary{cursor:pointer;font-size:18px;min-height:32px}
 <details>
 <summary>운동 개수 설정</summary>
 <div class="row">플랭크 or 버피 — 기준 버피 개수 (2026년 12월)<input type="number" id="sb" min="0"></div>
-<div class="row">기준 줄넘기 (2026년 12월)<input type="number" id="sj" min="0"></div>
+<div class="row">줄넘기 or 러닝 — 기준 줄넘기 개수 (2026년 12월)<input type="number" id="sj" min="0"></div>
+<div class="row">줄넘기 or 러닝 — 기준 러닝 km (2026년 12월)<input type="number" id="sr" min="0" step="0.5"></div>
 <div class="row">플랭크 or 버피 — 기준 플랭크 초 (2026년 12월)<input type="number" id="sp" min="0"></div>
 <div class="row">플랭크 or 버피 — 버피 한 달마다 늘릴 개수<input type="number" id="ib" min="0"></div>
-<div class="row">줄넘기 한 달마다 늘릴 개수<input type="number" id="ij" min="0"></div>
+<div class="row">줄넘기 or 러닝 — 줄넘기 한 달마다 늘릴 개수<input type="number" id="ij" min="0"></div>
+<div class="row">줄넘기 or 러닝 — 러닝 한 달마다 늘릴 km<input type="number" id="ir" min="0" step="0.5"></div>
 <div class="row">플랭크 or 버피 — 플랭크 한 달마다 늘릴 초<input type="number" id="ip" min="0"></div>
 <div class="row">배경 꾸미기 사진 (여러 장 가능)<label for="decoin" style="height:44px;padding:0 14px;border-radius:12px;background:var(--acc);color:#6e4828;display:flex;align-items:center;cursor:pointer">올리기</label></div>
 <input type="file" id="decoin" accept="image/*" multiple style="display:none">
 <div class="row"><span>올린 배경 사진 <span id="decoN">0</span>장</span><button id="decoDel" style="height:44px;color:var(--soft)">모두 지우기</button></div>
 <p class="note">늘릴 개수를 적으면 다음 달부터 자동으로 개수가 바뀌어요.</p>
 </details>
-<p class="note" style="text-align:center">버전 1.6</p>
+<p class="note" style="text-align:center">버전 1.7</p>
 </main>
 
 <script>
@@ -150,8 +152,8 @@ const wd=['일','월','화','수','목','금','토'];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function months(d){return Math.max(0,(d.getFullYear()-2026)*12+d.getMonth()-11)}
 function routine(d){
-  const m=months(d),b=S.base.b+S.inc.b*m,j=S.base.j+S.inc.j*m,pl=(S.base.p??30)+(S.inc.p??0)*m;
-  const r=[{id:'r-bp',t:'플랭크 or 버피',sub:'플랭크 '+pl+'초 · 버피 '+b+'개',w:1000},{id:'r-j',t:'줄넘기 '+j+'개',w:1000}];
+  const m=months(d),b=S.base.b+S.inc.b*m,j=S.base.j+S.inc.j*m,pl=(S.base.p??30)+(S.inc.p??0)*m,rn=Math.round(((S.base.r??2)+(S.inc.r??0)*m)*10)/10;
+  const r=[{id:'r-bp',t:'플랭크 or 버피',sub:'플랭크 '+pl+'초 · 버피 '+b+'개',w:1000},{id:'r-jr',t:'줄넘기 or 러닝',sub:'줄넘기 '+j+'개 · 러닝 '+rn+'km',w:1000}];
   const w=d.getDay();if(w>0&&w<6)r.push({id:'r-x',t:'복싱장 출석',w:100});
   return r;
 }
@@ -170,7 +172,7 @@ function render(){
   const t=new Date();t.setHours(0,0,0,0);$('today').style.visibility=+t===+cur?'hidden':'visible';
 }
 S.pics=S.pics||{};
-for(const k in S.days){const dn=S.days[k].done||{};if('r-b' in dn){if(dn['r-b'])dn['r-bp']=true;delete dn['r-b'];save()}}
+for(const k in S.days){const dn=S.days[k].done||{};if('r-b' in dn){if(dn['r-b'])dn['r-bp']=true;delete dn['r-b'];save()}if('r-j' in dn){if(dn['r-j'])dn['r-jr']=true;delete dn['r-j'];save()}}
 if(S.pic){S.pics[key(cur)]=S.pic;S.pic=null;save()}
 function pic(){
   const f=$('frame');f.querySelector('img')?.remove();const src=S.pics[key(cur)];
@@ -193,9 +195,9 @@ $('pic').addEventListener('change',e=>{
   r.readAsDataURL(f);e.target.value='';
 });
 $('delpic').onclick=()=>{delete S.pics[key(cur)];save();pic()};
-[['sb','base','b'],['sj','base','j'],['sp','base','p'],['ib','inc','b'],['ij','inc','j'],['ip','inc','p']].forEach(([id,g,k])=>{
-  const el=$(id);el.value=S[g][k]??(k==='p'&&g==='base'?30:0);
-  el.addEventListener('input',()=>{const v=parseInt(el.value,10);S[g][k]=isNaN(v)?0:Math.max(0,v);save();render()});
+[['sb','base','b'],['sj','base','j'],['sp','base','p'],['sr','base','r'],['ib','inc','b'],['ij','inc','j'],['ip','inc','p'],['ir','inc','r']].forEach(([id,g,k])=>{
+  const el=$(id);el.value=S[g][k]??(g==='base'?(k==='p'?30:k==='r'?2:0):0);
+  el.addEventListener('input',()=>{const v=k==='r'?parseFloat(el.value):parseInt(el.value,10);S[g][k]=isNaN(v)?0:Math.max(0,v);save();render()});
 });
 const spots=[[3,8,-12],[78,4,10],[2,46,8],[80,40,-8],[6,82,14],[76,84,-10]];
 function deco(){const el=$('deco');const L=S.deco||[];el.innerHTML=L.map((src,i)=>{const p=spots[i%spots.length];return `<img src="${src}" alt="" style="left:${p[0]}%;top:${p[1]}%;transform:rotate(${p[2]}deg)">`}).join('');$('decoN').textContent=L.length}

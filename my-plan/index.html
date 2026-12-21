@@ -130,6 +130,10 @@ h1{font-size:44px;line-height:1.05;margin:4px 0 8px;font-weight:400}
 <p class="note">줄넘기 기록은 하루 단위예요. 날짜가 바뀌면 새로 0부터 적어요.</p>
 </section>
 <style>
+.no{flex:none;height:44px;padding:0 12px;border-radius:22px;border:2px solid var(--line);font-size:15px;color:var(--soft)}
+.item.miss .no{background:#f6d6cc;border-color:#d0583a;color:#a2402a}
+.item.miss .txt{color:#a2402a;opacity:.75}
+.item.miss .go{opacity:.5}
 .pay{flex:none;height:36px;padding:0 10px;border-radius:18px;border:2px dashed var(--soft);font-size:14px;color:var(--soft)}
 .pay.got{border:2px solid #7bb26a;background:#e3f1d8;color:#3f6b30}
 .bulk{margin-top:12px;display:flex;flex-direction:column;gap:8px}
@@ -167,7 +171,7 @@ summary{cursor:pointer;font-size:18px;min-height:32px}
 <div class="row"><span>올린 배경 사진 <span id="decoN">0</span>장</span><button id="decoDel" style="height:44px;color:var(--soft)">모두 지우기</button></div>
 <p class="note">늘릴 개수를 적으면 다음 달부터 자동으로 개수가 바뀌어요.</p>
 </details>
-<p class="note" style="text-align:center">버전 1.9</p>
+<p class="note" style="text-align:center">버전 2.0</p>
 </main>
 
 <script>
@@ -194,13 +198,13 @@ function render(){
   $('date').textContent=(cur.getMonth()+1)+'월 '+cur.getDate()+'일 ('+wd[w]+')';
   $('tag').textContent=(w===0||w===6)?'주말':'평일';
   const all=routine(cur).concat(D.extra.map(e=>({id:e.id,t:e.t,w:e.w||0,x:1})));
-  $('items').innerHTML=all.map(i=>`<div class="item${D.done[i.id]?' on':''}"><span class="txt">${esc(i.t)}${i.sub?`<small class="sub">${esc(i.sub)}</small>`:''}</span>${i.w?`<span class="won">${i.w.toLocaleString()}원</span>`:''}${i.w&&D.done[i.id]?`<button class="pay${(D.paid||{})[i.id]?' got':''}" data-pay="${esc(i.id)}">${(D.paid||{})[i.id]?'받음 ✓':'받기 전'}</button>`:''}<button class="go" data-id="${esc(i.id)}" aria-pressed="${D.done[i.id]?'true':'false'}">${D.done[i.id]?'완료 ✓':'완료하기'}</button>${i.x?`<button class="del" data-del="${esc(i.id)}" aria-label="삭제">×</button>`:''}</div>`).join('');
+  $('items').innerHTML=all.map(i=>`<div class="item${D.done[i.id]?' on':''}${(D.miss||{})[i.id]?' miss':''}"><span class="txt">${esc(i.t)}${i.sub?`<small class="sub">${esc(i.sub)}</small>`:''}</span>${i.w?`<span class="won">${i.w.toLocaleString()}원</span>`:''}${i.w&&D.done[i.id]?`<button class="pay${(D.paid||{})[i.id]?' got':''}" data-pay="${esc(i.id)}">${(D.paid||{})[i.id]?'받음 ✓':'받기 전'}</button>`:''}${D.done[i.id]?'':`<button class="no" data-miss="${esc(i.id)}" aria-pressed="${(D.miss||{})[i.id]?'true':'false'}">${(D.miss||{})[i.id]?'못함 ✕':'못했어요'}</button>`}<button class="go" data-id="${esc(i.id)}" aria-pressed="${D.done[i.id]?'true':'false'}">${D.done[i.id]?'완료 ✓':'완료하기'}</button>${i.x?`<button class="del" data-del="${esc(i.id)}" aria-label="삭제">×</button>`:''}</div>`).join('');
   const n=all.filter(i=>D.done[i.id]).length;
-  $('done').textContent=n===all.length&&n?'오늘 할 일을 모두 끝냈어요!':n+' / '+all.length+' 완료';
+  const ms=all.filter(i=>(D.miss||{})[i.id]).length;$('done').textContent=n===all.length&&n?'오늘 할 일을 모두 끝냈어요!':n+' / '+all.length+' 완료'+(ms?' · 못함 '+ms:'');
   const unpaidOf=d=>{const D=S.days[key(d)];if(!D)return 0;return routine(d).concat(D.extra||[]).reduce((a,i)=>a+(D.done[i.id]&&!(D.paid||{})[i.id]?(i.w||0):0),0)};
   let un=0;for(const k in S.days){const [y,m,dd]=k.split('-').map(Number);un+=unpaidOf(new Date(y,m-1,dd))}
   $('unpaid').textContent=un.toLocaleString()+'원';$('payAll').disabled=!un;
-  const allIt=routine(cur).concat(D.extra);$('doneAll').disabled=allIt.every(i=>D.done[i.id]);
+  const allIt=routine(cur).concat(D.extra);$('doneAll').disabled=allIt.every(i=>D.done[i.id]||(D.miss||{})[i.id]);
   const earn=d=>{const D=S.days[key(d)];if(!D)return 0;return routine(d).concat(D.extra||[]).reduce((a,i)=>a+(D.done[i.id]?(i.w||0):0),0)};
   let mon=0,tot=0;for(const k in S.days){const [y,m,dd]=k.split('-').map(Number),d=new Date(y,m-1,dd),v=earn(d);tot+=v;if(y===cur.getFullYear()&&m===cur.getMonth()+1)mon+=v}
   $('mToday').textContent=earn(cur).toLocaleString()+'원';$('mMon').textContent=mon.toLocaleString()+'원';$('mMonL').textContent=(cur.getMonth()+1)+'월 합계';$('mTot').textContent=tot.toLocaleString()+'원';
@@ -217,11 +221,12 @@ function pic(){
 $('items').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const D=day();
   if(b.dataset.del){D.extra=D.extra.filter(x=>x.id!==b.dataset.del);delete D.done[b.dataset.del]}
+  else if(b.dataset.miss){D.miss=D.miss||{};D.miss[b.dataset.miss]=!D.miss[b.dataset.miss]}
   else if(b.dataset.pay){D.paid=D.paid||{};D.paid[b.dataset.pay]=!D.paid[b.dataset.pay]}
-  else if(b.dataset.id){D.done[b.dataset.id]=!D.done[b.dataset.id];if(!D.done[b.dataset.id]&&D.paid)delete D.paid[b.dataset.id]}
+  else if(b.dataset.id){D.done[b.dataset.id]=!D.done[b.dataset.id];if(D.done[b.dataset.id]&&D.miss)delete D.miss[b.dataset.id];if(!D.done[b.dataset.id]&&D.paid)delete D.paid[b.dataset.id]}
   save();render();
 });
-$('doneAll').onclick=()=>{const D=day();routine(cur).concat(D.extra).forEach(i=>D.done[i.id]=true);save();render()};
+$('doneAll').onclick=()=>{const D=day();routine(cur).concat(D.extra).forEach(i=>{if(!(D.miss||{})[i.id])D.done[i.id]=true});save();render()};
 $('payAll').onclick=()=>{for(const k in S.days){const D=S.days[k];D.paid=D.paid||{};for(const id in D.done)if(D.done[id])D.paid[id]=true}save();render()};
 $('addf').addEventListener('submit',e=>{e.preventDefault();const v=$('newt').value.trim();if(!v)return;const w=Math.max(0,parseInt($('neww').value,10)||0);day().extra.push({id:'e'+Date.now(),t:v,w});$('newt').value='';$('neww').value='';save();render()});
 const shift=n=>{cur.setDate(cur.getDate()+n);render();pic();rope()};

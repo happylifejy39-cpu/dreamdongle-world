@@ -437,6 +437,26 @@ footer{padding-bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bott
 .visitor-counter .vc-label{font-weight:800;color:var(--brown)}
 .visitor-counter b{color:var(--text);font-variant-numeric:tabular-nums}
 .visitor-counter .vc-sep{opacity:.55}
+/* 카드 옆으로 넘기기 (lee 2026-12-28): 아래로 쌓지 않고 가로 스와이프 레일 */
+.rail{display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;margin:0 -16px;padding:6px 16px 16px;scroll-padding-left:16px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail.over{cursor:grab}
+.rail.dragging{cursor:grabbing;scroll-snap-type:none}
+.rail img{-webkit-user-drag:none;user-select:none}
+.rail>*{flex:0 0 min(340px,84vw);scroll-snap-align:start}
+#gbGrid.rail>*{flex-basis:min(262px,66vw)}
+.rail>.empty{flex:1 0 100%}
+.rail .pbtn{min-height:96px}
+.railnav{display:flex;align-items:center;gap:8px;margin:0 0 2px}
+.railnav .rhint{margin-right:auto;color:var(--muted);font-size:.85rem;font-weight:700;line-height:1.3}
+.railnav .rcount{color:var(--muted);font-size:.85rem;font-weight:700;font-variant-numeric:tabular-nums;min-width:46px;text-align:center}
+.railnav button{flex:none;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);color:var(--brown);font-size:1.35rem;font-weight:800;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0 0 3px}
+.railnav button:hover:not(:disabled){border-color:var(--coral);background:var(--accent)}
+.railnav button:disabled{opacity:.32;cursor:default}
+.railprog{position:relative;height:4px;border-radius:999px;background:var(--line);margin:-8px 0 6px;overflow:hidden}
+.railprog i{position:absolute;top:0;bottom:0;left:0;width:20%;border-radius:999px;background:var(--coral)}
+.railnav.off,.railprog.off{display:none}
+@media(max-width:640px){.rail{gap:12px}.railnav .rhint{font-size:.82rem}}
 </style>
 </head>
 <body>
@@ -475,7 +495,7 @@ footer{padding-bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bott
   <section id="share" aria-labelledby="shareT">
     <h2 id="shareT">지금 자료 나눔 중</h2>
     <p class="lead">인스타에서 나눈 무료 자료를 여기서 바로 받아 가세요.</p>
-    <div class="sharegrid">
+    <div class="sharegrid rail" aria-label="자료 나눔 카드 목록">
       <article class="sharecard">
         <span class="badge coral">플래너 (무료 나눔)</span>
         <h3>겨울방학 성적 올리는 플래너</h3>
@@ -500,7 +520,7 @@ footer{padding-bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bott
   <section id="story" aria-labelledby="storyT">
     <h2 id="storyT">집공부 노하우</h2>
     <p class="lead">초5·중1, 집에서 공부하는 실제 루틴과 이야기</p>
-    <div class="sharegrid">
+    <div class="sharegrid rail" aria-label="집공부 노하우 카드 목록">
       <article class="sharecard storycard">
         <span class="badge">최근 콘텐츠</span>
         <h3>집공부, 모르면 AI이솝</h3>
@@ -525,18 +545,18 @@ footer{padding-bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bott
   <section id="edu" aria-labelledby="eduT">
     <h2 id="eduT">교육 정보</h2>
     <div class="tabs" role="tablist" aria-label="교육 정보 분류" id="eduTabs"></div>
-    <div class="pgrid" id="eduGrid"></div>
+    <div class="pgrid rail" id="eduGrid" role="tabpanel" aria-label="교육 정보 목록"></div>
   </section>
 
   <section id="groupbuy" aria-labelledby="gbT">
     <h2 id="gbT">공동구매·추천템</h2>
     <p class="lead shop-lead">지금 진행 중인 공동구매와 직접 써 보고 고른 추천템이에요.<br>(원하는 제품을 누르면 쇼핑 페이지로 이동)</p>
     <h3 class="edu-subhead" style="margin-bottom:18px">공동구매</h3>
-    <div class="grid" id="gbGrid"></div>
+    <div class="grid rail" id="gbGrid" aria-label="공동구매 카드 목록"></div>
     <div id="picks">
     <h3 class="edu-subhead" id="picksT">쇼핑 PICK</h3>
     <div class="tabs" role="tablist" aria-label="카테고리" id="tabs"></div>
-    <div class="pgrid" id="grid"></div>
+    <div class="pgrid rail" id="grid" role="tabpanel" aria-label="쇼핑 PICK 목록"></div>
     </div>
   </section>
 
@@ -544,7 +564,7 @@ footer{padding-bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bott
   <section id="channels" aria-labelledby="chT">
     <h2 id="chT">내 채널 모음</h2>
     <p class="lead">꿈동글을 만날 수 있는 모든 채널이에요.</p>
-    <div class="plist" id="chList"></div>
+    <div class="plist rail" id="chList" aria-label="채널 카드 목록"></div>
   </section>
 
 </div>
@@ -747,7 +767,7 @@ function renderProducts() {
 }
 $('#tabs').addEventListener('click', (e) => {
   const b = e.target.closest('.tab'); if (!b) return;
-  current = b.dataset.cat; renderTabs(); renderProducts();
+  current = b.dataset.cat; renderTabs(); renderProducts(); refreshRail($('#grid'), true);
 });
 function openKurlyModal(product) {
   $('#kurlyModalT').textContent = product.name;
@@ -794,7 +814,7 @@ function renderEdu() {
 }
 $('#eduTabs').addEventListener('click', (e) => {
   const b = e.target.closest('.tab'); if (!b) return;
-  eduCur = b.dataset.t; renderEduTabs(); renderEdu();
+  eduCur = b.dataset.t; renderEduTabs(); renderEdu(); refreshRail($('#eduGrid'), true);
 });
 
 /* 공동구매 (별도 게시판) */
@@ -815,6 +835,7 @@ function renderGroupBuys() {
         ${linkBtn(g.url, '공동구매 보러 가기', '링크 준비 중')}
       </div>
     </article>`).join('') : '<div class="empty" style="grid-column:1/-1">진행 중인 공동구매를 준비 중이에요.</div>';
+  refreshRail($('#gbGrid'));
 }
 
 /* SNS 채널 + 푸터 링크 */
@@ -996,8 +1017,93 @@ async function loadGbCsv() {
   return false;
 }
 async function loadGroupBuysFromSheet() { if (!(await loadGbJsonp())) await loadGbCsv(); /* 둘 다 안 되면 기본 목록 유지 */ }
+/* 카드 레일: 화살표·카운터·진행바 + 마우스 드래그로 옆으로 넘기기 */
+const railUI = new WeakMap();
+function railStep(rail) {
+  const first = rail.firstElementChild;
+  if (!first) return rail.clientWidth;
+  const gap = parseFloat(getComputedStyle(rail).columnGap) || 14;
+  return first.getBoundingClientRect().width + gap;
+}
+function updateRail(rail) {
+  const ui = railUI.get(rail); if (!ui) return;
+  const max = rail.scrollWidth - rail.clientWidth;
+  const over = max > 4;
+  rail.classList.toggle('over', over);
+  ui.nav.classList.toggle('off', !over);
+  ui.prog.classList.toggle('off', !over);
+  if (!over) return;
+  const count = rail.children.length;
+  const idx = Math.min(count, Math.max(1, Math.round(rail.scrollLeft / railStep(rail)) + 1));
+  ui.count.textContent = idx + ' / ' + count;
+  ui.prev.disabled = rail.scrollLeft <= 4;
+  ui.next.disabled = rail.scrollLeft >= max - 4;
+  ui.thumb.style.width = Math.max(8, rail.clientWidth / rail.scrollWidth * 100) + '%';
+  ui.thumb.style.left = (rail.scrollLeft / rail.scrollWidth * 100) + '%';
+}
+function refreshRail(rail, reset) {
+  if (!rail) return;
+  if (reset) rail.scrollTo({ left: 0, behavior: 'auto' });
+  requestAnimationFrame(() => updateRail(rail));
+}
+function setupRails() {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.rail').forEach((rail) => {
+    rail.setAttribute('tabindex', '0');
+    const nav = document.createElement('div');
+    nav.className = 'railnav';
+    nav.innerHTML = '<span class="rhint">옆으로 넘겨 보세요</span><span class="rcount" aria-hidden="true"></span>'
+      + '<button type="button" class="rprev" aria-label="이전 카드">‹</button>'
+      + '<button type="button" class="rnext" aria-label="다음 카드">›</button>';
+    const prog = document.createElement('div');
+    prog.className = 'railprog';
+    prog.setAttribute('aria-hidden', 'true');
+    prog.innerHTML = '<i></i>';
+    rail.before(nav); rail.after(prog);
+    const ui = { nav, prog, count: nav.querySelector('.rcount'),
+      prev: nav.querySelector('.rprev'), next: nav.querySelector('.rnext'),
+      thumb: prog.querySelector('i') };
+    railUI.set(rail, ui);
+    const go = (dir) => rail.scrollBy({ left: dir * railStep(rail), behavior: reduce ? 'auto' : 'smooth' });
+    ui.prev.addEventListener('click', () => go(-1));
+    ui.next.addEventListener('click', () => go(1));
+    let ticking = false;
+    rail.addEventListener('scroll', () => {
+      if (ticking) return; ticking = true;
+      requestAnimationFrame(() => { ticking = false; updateRail(rail); });
+    }, { passive: true });
+    /* 마우스 드래그로 넘기기 (터치는 기본 스와이프, 드래그 후 클릭은 막아요) */
+    let drag = null, dragged = false;
+    rail.addEventListener('dragstart', (e) => e.preventDefault());
+    rail.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      drag = { x: e.clientX, left: rail.scrollLeft }; dragged = false;
+    });
+    rail.addEventListener('pointermove', (e) => {
+      if (!drag) return;
+      const dx = e.clientX - drag.x;
+      if (!dragged && Math.abs(dx) > 6) {
+        dragged = true; rail.classList.add('dragging');
+        try { rail.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+      if (dragged) rail.scrollLeft = drag.left - dx;
+    });
+    const endDrag = () => {
+      drag = null; rail.classList.remove('dragging');
+      setTimeout(() => { dragged = false; }, 0);
+    };
+    rail.addEventListener('pointerup', endDrag);
+    rail.addEventListener('pointercancel', endDrag);
+    rail.addEventListener('click', (e) => {
+      if (dragged) { e.preventDefault(); e.stopPropagation(); }
+    }, true);
+    updateRail(rail);
+  });
+  window.addEventListener('resize', () => document.querySelectorAll('.rail').forEach(updateRail));
+}
 renderTabs(); renderProducts(); renderGroupBuys();
 loadGroupBuysFromSheet(); renderEduTabs(); renderEdu(); renderChannels();
+setupRails();
 
 </script>
 <div class="speak-sticky" id="speakSticky" hidden>

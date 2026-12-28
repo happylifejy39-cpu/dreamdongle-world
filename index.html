@@ -449,6 +449,12 @@ footer{padding-bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bott
 .railprog i{position:absolute;top:0;bottom:0;left:0;width:20%;border-radius:999px;background:var(--coral)}
 .railnav.off,.railprog.off{display:none}
 @media(max-width:640px){.rail{gap:12px}.railnav .rhint{font-size:.82rem}}
+/* 교육 정보: 대상 탭 + 학년 배지 + 한 줄 설명 */
+.edu-badges{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:3px}
+.edu-badges .cat{margin-bottom:0}
+.pbtn .grade-badge{background:var(--brown);color:#fff}
+.pbtn .free-badge{background:#e9f9ef;color:#087a35;border:1px solid #8fd6a8}
+.pbtn .edu-desc{font-size:.83rem;line-height:1.45;color:var(--muted);overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -640,33 +646,32 @@ const groupBuys = [
 ];
 
 /* ---- SNS 채널 ---- url 에 실제 주소를 넣으면 바로 연결돼요. '' 이면 "준비 중". */
-/* 교육 정보: type은 박물관 / 과학관 / 학습사이트 / 영어 학습 중 하나.
-   공식 주소를 확인한 곳만 url에 넣고, 없으면 비워 두세요 → '링크 준비 중'
-   추가 예시: { id: 'e-099', name: '이름', type: '박물관', region: '지역(선택)', url: 'https://...' } */
-const EDU_TABS = ['학습사이트', '영어 학습', '박물관·과학관'];
+/* 교육 정보: 탭은 전체 / 초등 / 중등 / 무료 자료.
+   audience는 해당 탭, grade는 카드 학년 배지, desc는 한 줄 설명, free는 무료 자료 여부예요. */
+const EDU_TABS = ['전체', '초등', '중등', '무료 자료'];
 const eduInfo = [
-  { id: 'e-035', name: 'EBS 중학프리미엄 가이드 (꿈동글 정리)', type: '학습사이트', region: '', url: 'https://happylifejy39-cpu.github.io/dreamdongle-world/ebs-middle.html' },
-  { id: 'e-002', name: '국립과천과학관', type: '박물관·과학관', region: '경기', url: 'https://www.sciencecenter.go.kr/' },
-  { id: 'e-006', name: '국립민속박물관', type: '박물관·과학관', region: '서울', url: 'https://www.nfm.go.kr/' },
-  { id: 'e-015', name: '국립어린이청소년도서관', type: '박물관·과학관', region: '', url: 'https://www.nlcy.go.kr/' },
-  { id: 'e-003', name: '국립중앙과학관', type: '박물관·과학관', region: '대전', url: 'https://www.science.go.kr/' },
-  { id: 'e-001', name: '국립중앙박물관', type: '박물관·과학관', region: '서울', url: 'https://www.museum.go.kr/' },
-  { id: 'e-022', name: '국립현대미술관', type: '박물관·과학관', region: '', url: 'https://www.mmca.go.kr/' },
-  { id: 'e-012', name: '사이언스올 (과학문화포털)', type: '학습사이트', region: '', url: 'https://www.scienceall.com/' },
-  { id: 'e-020', name: '대입정보포털 어디가', type: '학습사이트', region: '', url: 'https://www.adiga.kr/man/inf/mainView.do?menuId=PCMANINF1000' },
-  { id: 'e-032', name: 'EBS AI이솝', type: '학습사이트', region: '', url: 'https://www.ebsai.co.kr/' },
-  { id: 'e-033', name: '족보닷컴 (예상문제)', type: '학습사이트', region: '', url: 'https://www.zocbo.com/' },
-  { id: 'e-023', name: '에듀넷', type: '학습사이트', region: '', url: 'https://www.edunet.net/' },
-  { id: 'e-034', name: '독서로 (독서)', type: '학습사이트', region: '', url: 'https://read365.edunet.net/' },
-  { id: 'e-024', name: 'EBSi (대입)', type: '학습사이트', region: '', url: 'https://www.ebsi.co.kr/' },
-  { id: 'e-026', name: '학교알리미', type: '학습사이트', region: '', url: 'https://www.schoolinfo.go.kr/' },
-  { id: 'e-017', name: '스미소니언 키즈 (Smithsonian)', type: '영어 학습', region: '미국', url: 'https://www.si.edu/kids' },
-  { id: 'e-018', name: 'NASA Kids\' Club', type: '영어 학습', region: '미국', url: 'https://www.nasa.gov/kidsclub/' },
-  { id: 'e-027', name: 'EBSe', type: '영어 학습', region: '', url: 'https://www.ebse.co.kr/' },
-  { id: 'e-028', name: 'British Council LearnEnglish', type: '영어 학습', region: '', url: 'https://learnenglish.britishcouncil.org/' },
-  { id: 'e-029', name: 'BBC Learning English', type: '영어 학습', region: '', url: 'https://www.bbc.co.uk/learningenglish' },
-  { id: 'e-030', name: 'Cambridge English', type: '영어 학습', region: '', url: 'https://www.cambridgeenglish.org/' },
-  { id: 'e-031', name: 'Duolingo', type: '영어 학습', region: '', url: 'https://www.duolingo.com/' },
+  { id: 'e-035', name: 'EBS 중학프리미엄 가이드 (꿈동글 정리)', type: '학습사이트', region: '', audience: ['중등'], grade: '예비중·중등', desc: '과목별 대표 강좌와 무료 신청 방법', free: true, url: 'https://happylifejy39-cpu.github.io/dreamdongle-world/ebs-middle.html' },
+  { id: 'e-002', name: '국립과천과학관', type: '박물관·과학관', region: '경기', audience: ['초등', '중등'], grade: '초·중등', desc: '과학 전시와 체험 프로그램', free: false, url: 'https://www.sciencecenter.go.kr/' },
+  { id: 'e-006', name: '국립민속박물관', type: '박물관·과학관', region: '서울', audience: ['초등', '중등'], grade: '초·중등', desc: '우리 생활과 전통문화 전시', free: true, url: 'https://www.nfm.go.kr/' },
+  { id: 'e-015', name: '국립어린이청소년도서관', type: '박물관·과학관', region: '', audience: ['초등', '중등'], grade: '초·중등', desc: '어린이·청소년 책과 독서 프로그램', free: true, url: 'https://www.nlcy.go.kr/' },
+  { id: 'e-003', name: '국립중앙과학관', type: '박물관·과학관', region: '대전', audience: ['초등', '중등'], grade: '초·중등', desc: '과학 전시와 체험·교육 프로그램', free: false, url: 'https://www.science.go.kr/' },
+  { id: 'e-001', name: '국립중앙박물관', type: '박물관·과학관', region: '서울', audience: ['초등', '중등'], grade: '초·중등', desc: '역사 유물과 어린이 전시·교육', free: true, url: 'https://www.museum.go.kr/' },
+  { id: 'e-022', name: '국립현대미술관', type: '박물관·과학관', region: '', audience: ['초등', '중등'], grade: '초·중등', desc: '현대미술 전시와 교육 프로그램', free: false, url: 'https://www.mmca.go.kr/' },
+  { id: 'e-012', name: '사이언스올 (과학문화포털)', type: '학습사이트', region: '', audience: ['초등', '중등'], grade: '초·중등', desc: '과학 학습 자료와 영상 콘텐츠', free: true, url: 'https://www.scienceall.com/' },
+  { id: 'e-020', name: '대입정보포털 어디가', type: '학습사이트', region: '', audience: ['중등'], grade: '중·고등', desc: '대입 정보와 진로 탐색 자료', free: true, url: 'https://www.adiga.kr/man/inf/mainView.do?menuId=PCMANINF1000' },
+  { id: 'e-032', name: 'EBS AI이솝', type: '학습사이트', region: '', audience: ['초등', '중등'], grade: '초·중등', desc: 'AI로 연습하는 영어 학습', free: true, url: 'https://www.ebsai.co.kr/' },
+  { id: 'e-033', name: '족보닷컴 (예상문제)', type: '학습사이트', region: '', audience: ['중등'], grade: '중·고등', desc: '학교 시험 대비 예상문제', free: false, url: 'https://www.zocbo.com/' },
+  { id: 'e-023', name: '에듀넷', type: '학습사이트', region: '', audience: ['초등', '중등'], grade: '초·중등', desc: '교과 학습 자료와 교육 콘텐츠', free: true, url: 'https://www.edunet.net/' },
+  { id: 'e-034', name: '독서로 (독서)', type: '학습사이트', region: '', audience: ['초등', '중등'], grade: '초·중등', desc: '학교 독서 활동과 기록 관리', free: true, url: 'https://read365.edunet.net/' },
+  { id: 'e-024', name: 'EBSi (대입)', type: '학습사이트', region: '', audience: ['중등'], grade: '중·고등', desc: '수능·내신 강의와 문제 자료', free: true, url: 'https://www.ebsi.co.kr/' },
+  { id: 'e-026', name: '학교알리미', type: '학습사이트', region: '', audience: ['초등', '중등'], grade: '초·중등', desc: '학교별 공시 정보 확인', free: true, url: 'https://www.schoolinfo.go.kr/' },
+  { id: 'e-017', name: '스미소니언 키즈 (Smithsonian)', type: '영어 학습', region: '미국', audience: ['초등'], grade: '초등', desc: '영어로 보는 과학·역사 콘텐츠', free: true, url: 'https://www.si.edu/kids' },
+  { id: 'e-018', name: 'NASA Kids\' Club', type: '영어 학습', region: '미국', audience: ['초등'], grade: '초등', desc: '우주 과학 영어 놀이 콘텐츠', free: true, url: 'https://www.nasa.gov/kidsclub/' },
+  { id: 'e-027', name: 'EBSe', type: '영어 학습', region: '', audience: ['초등', '중등'], grade: '초·중등', desc: '영어 강의와 학습 자료', free: true, url: 'https://www.ebse.co.kr/' },
+  { id: 'e-028', name: 'British Council LearnEnglish', type: '영어 학습', region: '', audience: ['초등', '중등'], grade: '초·중등', desc: '단계별 영어 듣기·읽기 연습', free: true, url: 'https://learnenglish.britishcouncil.org/' },
+  { id: 'e-029', name: 'BBC Learning English', type: '영어 학습', region: '', audience: ['중등'], grade: '중등', desc: '영어 뉴스·문법·발음 학습', free: true, url: 'https://www.bbc.co.uk/learningenglish' },
+  { id: 'e-030', name: 'Cambridge English', type: '영어 학습', region: '', audience: ['초등', '중등'], grade: '초·중등', desc: '영어 레벨 확인과 학습 자료', free: true, url: 'https://www.cambridgeenglish.org/' },
+  { id: 'e-031', name: 'Duolingo', type: '영어 학습', region: '', audience: ['초등', '중등'], grade: '초·중등', desc: '게임처럼 배우는 외국어 연습', free: true, url: 'https://www.duolingo.com/' },
 ];
 const channels = [
   { id: 'naver-influencer', name: '네이버 인플루언서', description: '추천 아이템과 콘텐츠를 한곳에서 보여 드려요.', url: 'https://in.naver.com/happylifejy', icon: '🟢' },
@@ -765,22 +770,24 @@ $('#kurlyClose').addEventListener('click', closeKurlyModal);
 $('#kurlyModal').addEventListener('click', (e) => { if (e.target.id === 'kurlyModal') closeKurlyModal(); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeKurlyModal(); });
 
-/* 교육 정보 (탭: 학습사이트 / 영어 학습 / 박물관·과학관) */
+/* 교육 정보 (탭: 전체 / 초등 / 중등 / 무료 자료) */
 const EDU_ICON = { '박물관·과학관': '🏛️', '학습사이트': '📚', '영어 학습': '🔤' };
 const EDU_COLOR = { '박물관·과학관': '#62c6dc', '학습사이트': '#86cf8f', '영어 학습': '#b4a6ee' };
-const eduSorted = () => EDU_TABS.slice(); /* 학습사이트 → 영어 학습 → 박물관·과학관 순서 유지 */
-let eduCur = eduSorted()[0];
+const EDU_TAB_ICON = { '전체': '✨', '초등': '🎒', '중등': '📘', '무료 자료': '🆓' };
+const EDU_TAB_COLOR = { '전체': '#ffd93d', '초등': '#86cf8f', '중등': '#62c6dc', '무료 자료': '#b4a6ee' };
+const eduMatches = (e, t) => t === '전체' || (t === '무료 자료' ? e.free : (e.audience || []).includes(t));
+let eduCur = EDU_TABS[0];
 function renderEduTabs() {
-  $('#eduTabs').innerHTML = eduSorted().map((t) =>
-    `<button class="tab" role="tab" type="button" aria-selected="${t === eduCur}" style="--c:${EDU_COLOR[t]};--tc:#1f3d2a" data-t="${esc(t)}"><span aria-hidden="true">${EDU_ICON[t]}</span>${esc(t)}<span class="n">${eduInfo.filter((e) => e.type === t).length}</span></button>`).join('');
+  $('#eduTabs').innerHTML = EDU_TABS.map((t) =>
+    `<button class="tab" role="tab" type="button" aria-selected="${t === eduCur}" style="--c:${EDU_TAB_COLOR[t]};--tc:#1f3d2a" data-t="${esc(t)}"><span aria-hidden="true">${EDU_TAB_ICON[t]}</span>${esc(t)}<span class="n">${eduInfo.filter((e) => eduMatches(e, t)).length}</span></button>`).join('');
 }
 function renderEdu() {
-  const list = eduInfo.filter((e) => e.type === eduCur).sort((a, b) => a.name.localeCompare(b.name, 'ko')); /* 가나다 순 (영문은 ABC 순) */
+  const list = eduInfo.filter((e) => eduMatches(e, eduCur));
   $('#eduGrid').innerHTML = list.length ? list.map((e) => {
     const u = safeUrl(e.url);
     const st = EDU_COLOR[e.type] ? ` style="--c:${EDU_COLOR[e.type]}"` : '';
     const inner = `<div class="thumb"><span>${EDU_ICON[e.type] || '📍'}</span></div>
-      <div class="info"><span class="cat">${esc(e.type)}${e.region ? ' · ' + esc(e.region) : ''}</span><div class="name">${esc(e.name)}</div></div>`;
+      <div class="info"><span class="edu-badges"><span class="cat grade-badge">${esc(e.grade || '초·중등')}</span><span class="cat">${esc(e.type)}${e.region ? ' · ' + esc(e.region) : ''}</span>${e.free ? '<span class="cat free-badge">무료</span>' : ''}</span><div class="name">${esc(e.name)}</div>${e.desc ? `<div class="edu-desc">${esc(e.desc)}</div>` : ''}</div>`;
     return u
       ? `<a class="pbtn"${st} href="${esc(u)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(e.name)} 공식 사이트">${inner}<span class="go" aria-hidden="true">보기 ›</span></a>`
       : `<div class="pbtn off"${st} aria-disabled="true">${inner}<span class="go">링크 준비 중</span></div>`;

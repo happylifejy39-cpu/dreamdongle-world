@@ -341,6 +341,10 @@ h2::after{background:#1f8a5b}
 :root[data-theme="dark"] .sharecard{border-color:var(--line)}
 .sharecard .badge,.sharecard .badge.coral{background:#dff5e8;color:#176b45;border:1px solid #a9dfc0}
 :root[data-theme="dark"] .sharecard .badge,:root[data-theme="dark"] .sharecard .badge.coral{background:#1d4630;color:#c9f5d8;border-color:var(--line)}
+.sharecard.bookcard{background:#fff7cc;border-color:#f2d24b}
+.sharecard.bookcard .badge,.sharecard.bookcard .badge.coral{background:#ffd93d;color:#6b5300;border:1px solid #f2d24b}
+:root[data-theme="dark"] .sharecard.bookcard{background:#3a3312;border-color:#8a7420}
+:root[data-theme="dark"] .sharecard.bookcard .badge,:root[data-theme="dark"] .sharecard.bookcard .badge.coral{background:#ffd93d;color:#3a2f00;border-color:#8a7420}
 details.more>summary{color:#176b45;border-color:#cfe8d4}
 details.more>summary::after{color:#1f8a5b}
 :focus-visible{outline-color:#1f8a5b}
@@ -512,7 +516,7 @@ footer{padding-bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bott
         <p>OpenAI·구글·MS 등 7곳의 무료 AI 강의를 정리했어요.</p>
         <a class="btn" href="ai-free-courses.pdf" target="_blank" rel="noopener">PDF 바로가기</a>
       </article>
-      <article class="sharecard">
+      <article class="sharecard bookcard">
         <span class="badge coral">책 리스트 (무료 나눔)</span>
         <h3>읽어야 할 책 리스트</h3>
         <p>1001 · 노벨문학상 · 한국소설 50, 총 1148권 체크리스트</p>

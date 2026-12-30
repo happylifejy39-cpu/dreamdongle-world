@@ -504,6 +504,12 @@ footer{padding-bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bott
         <p>겨울방학 4주 계획부터 하루 루틴까지.<br>매일 조금씩 성장해요.</p>
         <a class="btn" href="winter-planner.pdf" download>무료 다운로드</a>
       </article>
+      <article class="sharecard bookcard">
+        <span class="badge coral">책 리스트 (무료 나눔)</span>
+        <h3>읽어야 할 책 리스트</h3>
+        <p>1001 · 노벨문학상 · 한국소설 50, 총 1148권 체크리스트</p>
+        <a class="btn" href="books-lists.html">목록 보기</a>
+      </article>
       <article class="sharecard">
         <span class="badge coral">기출문제 사이트 (무료 나눔)</span>
         <h3>집공부 기출, 어디서 찾을까요?</h3>
@@ -516,12 +522,6 @@ footer{padding-bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bott
         <p>OpenAI·구글·MS 등 7곳의 무료 AI 강의를 정리했어요.</p>
         <a class="btn" href="ai-free-courses.pdf" target="_blank" rel="noopener">PDF 바로가기</a>
       </article>
-      <article class="sharecard bookcard">
-        <span class="badge coral">책 리스트 (무료 나눔)</span>
-        <h3>읽어야 할 책 리스트</h3>
-        <p>1001 · 노벨문학상 · 한국소설 50, 총 1148권 체크리스트</p>
-        <a class="btn" href="books-lists.html">목록 보기</a>
-      </article>
     </div>
   </section>
 
@@ -530,10 +530,10 @@ footer{padding-bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bott
     <p class="lead">초5·중1, 집에서 공부하는 실제 루틴과 이야기</p>
     <div class="sharegrid rail" aria-label="집공부 노하우 카드 목록">
       <article class="sharecard storycard">
-        <span class="badge">최근 콘텐츠</span>
-        <h3>집공부, 모르면 AI이솝</h3>
-        <p>초5는 힌트만,<br>중1은 틀린 이유 찾기.<br>EBS AI이솝을 우리 집에서 쓰는 법을<br>정리했어요.</p>
-        <a class="btn secondary" href="https://www.instagram.com/p/Dg3lgLpCcmI/" target="_blank" rel="noopener">인스타에서 보기</a>
+        <span class="badge">PDF 정리본</span>
+        <h3>집공부, 모르면 AI이솦</h3>
+        <p>초5는 힌트만,<br>중1은 틀린 이유 찾기.<br>EBS 무료 AI·코딩 교육 ‘AI이솦’<br>활용법을 PDF로 정리했어요.</p>
+        <a class="btn secondary" href="ai-esof-guide.pdf" target="_blank" rel="noopener">PDF로 보기</a>
       </article>
       <article class="sharecard storycard">
         <span class="badge">공부 간식</span>
@@ -552,6 +552,7 @@ footer{padding-bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bott
 
   <section id="edu" aria-labelledby="eduT">
     <h2 id="eduT">교육 정보</h2>
+    <p class="lead">영어 자료는 ‘영어’, 박물관·과학관 같은 체험 정보는 ‘체험’ 카테고리에서 따로 모아 볼 수 있어요.</p>
     <div class="tabs" role="tablist" aria-label="교육 정보 분류" id="eduTabs"></div>
     <div class="pgrid rail" id="eduGrid" role="tabpanel" aria-label="교육 정보 목록"></div>
   </section>
@@ -657,9 +658,11 @@ const groupBuys = [
 ];
 
 /* ---- SNS 채널 ---- url 에 실제 주소를 넣으면 바로 연결돼요. '' 이면 "준비 중". */
-/* 교육 정보: 탭은 전체 / 초등 / 중등 / 무료 자료.
+/* 교육 정보: 탭은 전체 / 초등 / 중등 / 영어 / 체험 / 무료 자료.
+   영어(type이 '영어 학습') 항목은 다른 탭에서 빼고 '영어' 탭에서만,
+   박물관·과학관 등 체험(type이 '박물관·과학관') 항목은 다른 탭에서 빼고 '체험' 탭에서만 보여요.
    audience는 해당 탭, grade는 카드 학년 배지, desc는 한 줄 설명, free는 무료 자료 여부예요. */
-const EDU_TABS = ['전체', '초등', '중등', '무료 자료'];
+const EDU_TABS = ['전체', '초등', '중등', '영어', '체험', '무료 자료'];
 const eduInfo = [
   { id: 'e-035', name: 'EBS 중학프리미엄 가이드 (꿈동글 정리)', type: '학습사이트', region: '', audience: ['중등'], grade: '예비중·중등', desc: '과목별 대표 강좌와 무료 신청 방법', free: true, url: 'https://happylifejy39-cpu.github.io/dreamdongle-world/ebs-middle.html' },
   { id: 'e-002', name: '국립과천과학관', type: '박물관·과학관', region: '경기', audience: ['초등', '중등'], grade: '초·중등', desc: '과학 전시와 체험 프로그램', free: false, url: 'https://www.sciencecenter.go.kr/' },
@@ -670,19 +673,22 @@ const eduInfo = [
   { id: 'e-022', name: '국립현대미술관', type: '박물관·과학관', region: '', audience: ['초등', '중등'], grade: '초·중등', desc: '현대미술 전시와 교육 프로그램', free: false, url: 'https://www.mmca.go.kr/' },
   { id: 'e-012', name: '사이언스올 (과학문화포털)', type: '학습사이트', region: '', audience: ['초등', '중등'], grade: '초·중등', desc: '과학 학습 자료와 영상 콘텐츠', free: true, url: 'https://www.scienceall.com/' },
   { id: 'e-020', name: '대입정보포털 어디가', type: '학습사이트', region: '', audience: ['중등'], grade: '중·고등', desc: '대입 정보와 진로 탐색 자료', free: true, url: 'https://www.adiga.kr/man/inf/mainView.do?menuId=PCMANINF1000' },
-  { id: 'e-032', name: 'EBS AI이솝', type: '학습사이트', region: '', audience: ['초등', '중등'], grade: '초·중등', desc: 'AI로 연습하는 영어 학습', free: true, url: 'https://www.ebsai.co.kr/' },
+  { id: 'e-032', name: 'EBS AI이솦', type: '학습사이트', region: '', audience: ['초등', '중등'], grade: '초·중등', desc: '무료 AI·코딩 교육 플랫폼 (AI 5종 실습)', free: true, url: 'https://www.ebsai.co.kr/' },
   { id: 'e-033', name: '족보닷컴 (예상문제)', type: '학습사이트', region: '', audience: ['중등'], grade: '중·고등', desc: '학교 시험 대비 예상문제', free: false, url: 'https://www.zocbo.com/' },
   { id: 'e-023', name: '에듀넷', type: '학습사이트', region: '', audience: ['초등', '중등'], grade: '초·중등', desc: '교과 학습 자료와 교육 콘텐츠', free: true, url: 'https://www.edunet.net/' },
   { id: 'e-034', name: '독서로 (독서)', type: '학습사이트', region: '', audience: ['초등', '중등'], grade: '초·중등', desc: '학교 독서 활동과 기록 관리', free: true, url: 'https://read365.edunet.net/' },
   { id: 'e-024', name: 'EBSi (대입)', type: '학습사이트', region: '', audience: ['중등'], grade: '중·고등', desc: '수능·내신 강의와 문제 자료', free: true, url: 'https://www.ebsi.co.kr/' },
   { id: 'e-026', name: '학교알리미', type: '학습사이트', region: '', audience: ['초등', '중등'], grade: '초·중등', desc: '학교별 공시 정보 확인', free: true, url: 'https://www.schoolinfo.go.kr/' },
-  { id: 'e-017', name: '스미소니언 키즈 (Smithsonian)', type: '영어 학습', region: '미국', audience: ['초등'], grade: '초등', desc: '영어로 보는 과학·역사 콘텐츠', free: true, url: 'https://www.si.edu/kids' },
-  { id: 'e-018', name: 'NASA Kids\' Club', type: '영어 학습', region: '미국', audience: ['초등'], grade: '초등', desc: '우주 과학 영어 놀이 콘텐츠', free: true, url: 'https://www.nasa.gov/kidsclub/' },
+  { id: 'e-017', name: '스미소니언 키즈 (Smithsonian)', type: '영어 학습', region: '미국', audience: ['초등', '중등'], grade: '초·중등', desc: '영어로 보는 박물관·과학 활동', free: true, url: 'https://www.si.edu/kids' },
   { id: 'e-027', name: 'EBSe', type: '영어 학습', region: '', audience: ['초등', '중등'], grade: '초·중등', desc: '영어 강의와 학습 자료', free: true, url: 'https://www.ebse.co.kr/' },
-  { id: 'e-028', name: 'British Council LearnEnglish', type: '영어 학습', region: '', audience: ['초등', '중등'], grade: '초·중등', desc: '단계별 영어 듣기·읽기 연습', free: true, url: 'https://learnenglish.britishcouncil.org/' },
-  { id: 'e-029', name: 'BBC Learning English', type: '영어 학습', region: '', audience: ['중등'], grade: '중등', desc: '영어 뉴스·문법·발음 학습', free: true, url: 'https://www.bbc.co.uk/learningenglish' },
-  { id: 'e-030', name: 'Cambridge English', type: '영어 학습', region: '', audience: ['초등', '중등'], grade: '초·중등', desc: '영어 레벨 확인과 학습 자료', free: true, url: 'https://www.cambridgeenglish.org/' },
-  { id: 'e-031', name: 'Duolingo', type: '영어 학습', region: '', audience: ['초등', '중등'], grade: '초·중등', desc: '게임처럼 배우는 외국어 연습', free: true, url: 'https://www.duolingo.com/' },
+  { id: 'e-028', name: 'British Council LearnEnglish Kids', type: '영어 학습', region: '', audience: ['초등'], grade: '초등', desc: '단계별 영어 듣기·읽기·게임 연습', free: true, url: 'https://learnenglishkids.britishcouncil.org/' },
+  { id: 'e-036', name: 'British Council LearnEnglish Teens', type: '영어 학습', region: '', audience: ['중등'], grade: '중등', desc: '단계별 영어 듣기·읽기·문법 연습', free: true, url: 'https://learnenglishteens.britishcouncil.org/' },
+  { id: 'e-029', name: 'BBC Learning English', type: '영어 학습', region: '', audience: ['중등'], grade: '중등·초등 상급', desc: '영어 뉴스·문법·발음 학습', free: true, url: 'https://www.bbc.co.uk/learningenglish' },
+  { id: 'e-031', name: 'Duolingo', type: '영어 학습', region: '', audience: ['초등', '중등'], grade: '초·중등', desc: '게임처럼 배우는 외국어 연습 (무료·광고/제한 있음)', free: true, url: 'https://www.duolingo.com/' },
+  { id: 'e-037', name: 'EBS AI펭톡', type: '영어 학습', region: '', audience: ['초등'], grade: '초등', desc: '펭수와 영어로 말하는 AI 발음 평가', free: true, url: 'https://pengtalk-student.ebse.co.kr' },
+  { id: 'e-038', name: 'ReadTheory', type: '영어 학습', region: '', audience: ['초등', '중등'], grade: '초·중등', desc: '레벨에 맞춰 조절되는 영어 독해 연습', free: true, url: 'https://readtheory.org/' },
+  { id: 'e-039', name: 'ELLLO', type: '영어 학습', region: '', audience: ['초등', '중등'], grade: '초·중등', desc: '레벨별 영어 듣기 레슨 (대본·퀴즈)', free: true, url: 'https://www.elllo.org/' },
+  { id: 'e-040', name: 'Cambridge Write & Improve', type: '영어 학습', region: '', audience: ['중등'], grade: '중등', desc: '영어 글쓰기 제출하면 수준·피드백 제공', free: true, url: 'https://writeandimprove.com/' },
 ];
 const channels = [
   { id: 'naver-influencer', name: '네이버 인플루언서', description: '추천 아이템과 콘텐츠를 한곳에서 보여 드려요.', url: 'https://in.naver.com/happylifejy', icon: '🟢' },
@@ -781,12 +787,16 @@ $('#kurlyClose').addEventListener('click', closeKurlyModal);
 $('#kurlyModal').addEventListener('click', (e) => { if (e.target.id === 'kurlyModal') closeKurlyModal(); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeKurlyModal(); });
 
-/* 교육 정보 (탭: 전체 / 초등 / 중등 / 무료 자료) */
+/* 교육 정보 (탭: 전체 / 초등 / 중등 / 영어 / 체험 / 무료 자료 — 영어는 영어 탭에만, 박물관·과학관 등 체험은 체험 탭에만) */
 const EDU_ICON = { '박물관·과학관': '🏛️', '학습사이트': '📚', '영어 학습': '🔤' };
 const EDU_COLOR = { '박물관·과학관': '#62c6dc', '학습사이트': '#86cf8f', '영어 학습': '#b4a6ee' };
-const EDU_TAB_ICON = { '전체': '✨', '초등': '🎒', '중등': '📘', '무료 자료': '🆓' };
-const EDU_TAB_COLOR = { '전체': '#ffd93d', '초등': '#86cf8f', '중등': '#62c6dc', '무료 자료': '#b4a6ee' };
-const eduMatches = (e, t) => t === '전체' || (t === '무료 자료' ? e.free : (e.audience || []).includes(t));
+const EDU_TAB_ICON = { '전체': '✨', '초등': '🎒', '중등': '📘', '영어': '🔤', '체험': '🏛️', '무료 자료': '🆓' };
+const EDU_TAB_COLOR = { '전체': '#ffd93d', '초등': '#86cf8f', '중등': '#62c6dc', '영어': '#b4a6ee', '체험': '#62c6dc', '무료 자료': '#f4a9c0' };
+const isEnglishEdu = (e) => e.type === '영어 학습';
+const isExperienceEdu = (e) => e.type === '박물관·과학관';
+const eduMatches = (e, t) => t === '영어' ? isEnglishEdu(e)
+  : t === '체험' ? isExperienceEdu(e)
+  : !isEnglishEdu(e) && !isExperienceEdu(e) && (t === '전체' || (t === '무료 자료' ? e.free : (e.audience || []).includes(t)));
 let eduCur = EDU_TABS[0];
 function renderEduTabs() {
   $('#eduTabs').innerHTML = EDU_TABS.map((t) =>
